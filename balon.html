@@ -7,7 +7,7 @@
   <title>Trisha beli balon 🎈</title>
 
   <!-- favicon + font (dari about12) -->
-  <link rel="icon" type="image/png" href="TrishaLand.webp">
+  <link rel="icon" type="image/png" href="images/TrishaLand.webp">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
 
   <style>
@@ -29,16 +29,49 @@
 
     /* HEADER (exact copy from about12) */
     header {
-      position: fixed; top: 0; left: 0;
-      width: 100%;
-      background: rgba(173, 216, 230, 0.8);
-      backdrop-filter: blur(8px);
-      padding: 15px 20px;
-      display: flex; justify-content: space-between; align-items: center;
-      z-index: 1000;
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+
+      width: calc(100% - 30px);
+      max-width: 1200px;
+
+      top: 0;
       height: 60px;
+      padding: 0 20px;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      z-index: 1000;
+      transition: all 0.35s ease;
     }
-    .logo { display: flex; align-items: center; gap: 10px; }
+
+    /* === POSISI AWAL (NYATU) === */
+    header.top {
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+      width: 100%;
+    }
+
+    /* === SAAT SCROLL (FLOATING) === */
+    header.floating {
+      top: 12px;
+      background: rgba(173, 216, 230, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
     .logo-img { width: 55px; height: auto; object-fit: contain; }
     .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
     .logo-main { font-size: 22px; font-weight: 600; color: #004080; }
@@ -312,16 +345,16 @@
 <body>
   <!-- HEADER (exact from about12) -->
   <header>
-    <div class="logo">
-      <img src="TrishaLand.webp" alt="Logo TrishaLand" class="logo-img">
+    <a class="logo" href="index.html" aria-label="Trishaland - Beranda">
+      <img src="images/TrishaLand.webp" alt="Logo TrishaLand" class="logo-img">
       <div class="logo-text">
         <div class="logo-main">Trishaland</div>
         <div class="logo-sub">Fansite Trisha JKT48</div>
       </div>
-    </div>
+    </a>
 
     <div class="mobile-logo">
-      <img src="TrishaLandMobile.webp" alt="Logo TrishaLand Mobile">
+      <img src="images/TrishaLandMobile.webp" alt="Logo TrishaLand Mobile">
     </div>
 
     <nav>
@@ -384,22 +417,22 @@
         <div>
           <h3>Penjual Balon</h3>
           <div class="char-card">
-            <img src="pedagang1.png" alt="pedagang1">
+            <img src="images/pedagang1.png" alt="pedagang1">
             <div>Gerobak</div>
             <button onclick="useSeller(0)">Pakai</button>
           </div>
           <div class="char-card">
-            <img src="pedagang2.png" alt="pedagang2">
+            <img src="images/pedagang2.png" alt="pedagang2">
             <div>Gerobak Atap</div>
             <button id="btn-seller2" onclick="buySeller(1,2000)">Beli Rp 2500</button>
           </div>
           <div class="char-card">
-            <img src="pedagang3.png" alt="pedagang3">
+            <img src="images/pedagang3.png" alt="pedagang3">
             <div>Mobil</div>
             <button id="btn-seller3" onclick="buySeller(2,5000)">Beli Rp 5000</button>
           </div>
           <div class="char-card">
-            <img src="pedagang4.png" alt="pedagang4">
+            <img src="images/pedagang4.png" alt="pedagang4">
             <div>UFO</div>
             <button id="btn-seller4" onclick="buySeller(3,8000)">Beli Rp 8000</button>
           </div>
@@ -481,11 +514,11 @@
     let salesHistory = [];
 
     const bgList = [
-      { file: "bgbalon.png",  price: 0,     name: "Gelora Bung Karno", sound: "bsbalon.mp3" },
-      { file: "bgbalon2.png", price: 7500,  name: "FX Sudirman",       sound: "bsbalon2.mp3" },
-      { file: "bgbalon3.png", price: 10000, name: "Jam Gadang",        sound: "bsbalon3.mp3" },
-      { file: "bgbalon4.png", price: 15000, name: "ISEKAI",            sound: "bsbalon4.mp3" },
-      { file: "bgbalon5.png", price: 20000, name: "Galaksi",           sound: "bsbalon5.mp3" }
+      { file: "images/bgbalon.png",  price: 0,     name: "Gelora Bung Karno", sound: "audio/bsbalon.mp3" },
+      { file: "images/bgbalon2.png", price: 7500,  name: "FX Sudirman",       sound: "audio/bsbalon2.mp3" },
+      { file: "images/bgbalon3.png", price: 10000, name: "Jam Gadang",        sound: "audio/bsbalon3.mp3" },
+      { file: "images/bgbalon4.png", price: 15000, name: "ISEKAI",            sound: "audio/bsbalon4.mp3" },
+      { file: "images/bgbalon5.png", price: 20000, name: "Galaksi",           sound: "audio/bsbalon5.mp3" }
     ];
     let currentBg = 0;
     let ownedBg = [0];
@@ -520,23 +553,23 @@
     }
 
     // seller/buyer images
-    const sellerImgs = ["pedagang1.png","pedagang2.png","pedagang3.png","pedagang4.png"];
+    const sellerImgs = ["images/pedagang1.png","images/pedagang2.png","images/pedagang3.png","images/pedagang4.png"];
     let currentSeller = 0;
     const penjualImg = new Image();
     penjualImg.src = sellerImgs[currentSeller];
 
     const buyerImgs = [
-      "jalan1.png","jalan2.png","jalan3.png",
-      "jalan4.png","jalan5.png","jalan6.png"
+      "images/jalan1.png","images/jalan2.png","images/jalan3.png",
+      "images/jalan4.png","images/jalan5.png","images/jalan6.png"
     ];
     let buyersUnlocked = [0];
 
     const buyerWithBalloonImgs = [
-      "beli1.png","beli2.png","beli3.png",
-      "beli4.png","beli5.png","beli6.png"
+      "images/beli1.png","images/beli2.png","images/beli3.png",
+      "images/beli4.png","images/beli5.png","images/beli6.png"
     ];
     const buyerWaitingImgs = [
-      "b1.png","b2.png","b3.png","b4.png","b5.png","b6.png"
+      "images/b1.png","images/b2.png","images/b3.png","images/b4.png","images/b5.png","images/b6.png"
     ];
 
     const pedagang = {
@@ -846,6 +879,22 @@
     // inisialisasi UI awal
     updateUI();
     updateUpgradeUI();
+  </script>
+  <script>
+    // Header: floating saat scroll (samakan di semua halaman)
+    (function () {
+      var header = document.querySelector("header");
+      if (!header) return;
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 50) {
+          header.classList.add("floating");
+          header.classList.remove("top");
+        } else {
+          header.classList.add("top");
+          header.classList.remove("floating");
+        }
+      });
+    })();
   </script>
 </body>
 </html>

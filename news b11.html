@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Trisha Jadi Frontline di MV “12 Seconds” JKT48</title>
-  <link rel="icon" href="TrishaLand.webp">
+  <link rel="icon" href="images/TrishaLand.webp">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 
   <style>
@@ -19,47 +19,50 @@ body {
 
  /* === HEADER BASE === */
 header {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
 
-  width: calc(100% - 30px);
-  max-width: 1200px;
+      width: calc(100% - 30px);
+      max-width: 1200px;
 
-  top: 0;
-  height: 60px;
-  padding: 0 20px;
+      top: 0;
+      height: 60px;
+      padding: 0 20px;
 
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
 
-  z-index: 1000;
-  transition: all 0.35s ease;
-}
+      z-index: 1000;
+      transition: all 0.35s ease;
+    }
 
 /* === POSISI AWAL (NYATU) === */
-header.top {
-  background: transparent;
-  box-shadow: none;
-  border-radius: 0;
-  width: 100%;
-}
+    header.top {
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+      width: 100%;
+    }
 
 /* === SAAT SCROLL (FLOATING) === */
-header.floating {
-  top: 12px;
-  background: rgba(173, 216, 230, 0.85);
-  backdrop-filter: blur(10px);
-  border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
-}
+    header.floating {
+      top: 12px;
+      background: rgba(173, 216, 230, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
 
     /* Desktop Logo */
     .logo {
       display: flex;
       align-items: center;
       gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
     }
 
     .logo-img {
@@ -129,9 +132,9 @@ header.floating {
     transition: all 0.4s ease;
   }
 
-  /* 💔 saat diklik */
+  /* 💓 saat dibuka */
   .hamburger.active::before {
-    content: "💔";
+    content: "💓";
     transform: scale(1.4) rotate(15deg);
   }
 
@@ -372,14 +375,14 @@ section {
 <body>
   <!-- HEADER -->
   <header>
-    <div class="logo">
-      <img src="TrishaLand.webp" alt="Logo TrishaLand" class="logo-img">
+    <a class="logo" href="index.html" aria-label="Trishaland - Beranda">
+      <img src="images/TrishaLand.webp" alt="Logo TrishaLand" class="logo-img">
       <div class="logo-text">
         <div class="logo-main">Trishaland</div>
         <div class="logo-sub">Fansite Trisha JKT48</div>
       </div>
-    </div>
-    <div class="mobile-logo"><img src="TrishaLandMobile.webp" alt="Logo TrishaLand Mobile"></div>
+    </a>
+    <div class="mobile-logo"><img src="images/TrishaLandMobile.webp" alt="Logo TrishaLand Mobile"></div>
     <nav>
       <ul>
         <li><a href="index.html">HOME</a></li>
@@ -455,7 +458,7 @@ section {
 
       <!-- === IMAGE CARD === -->
       <div class="news-image-card">
-        <img src="trishanews11.jpg" alt="Trisha Jadi Frontline di MV “12 Seconds” JKT48">
+        <img src="images/trishanews11.jpg" alt="Trisha Jadi Frontline di MV “12 Seconds” JKT48">
       </div>
 
       <h1>Trisha Jadi Frontline di MV “12 Seconds” JKT48</h1>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>About Trisha</title>
-  <link rel="icon" type="image/png" href="TrishaLand.webp">
+  <link rel="icon" type="image/png" href="images/TrishaLand.webp">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
 
   <style>
@@ -31,17 +31,50 @@
 
     /* HEADER */
     header {
-      position: fixed; top: 0; left: 0;
-      width: 100%;
-      background: rgba(173, 216, 230, 0.8);
-      backdrop-filter: blur(8px);
-      padding: 15px 20px;
-      display: flex; justify-content: space-between; align-items: center;
-      z-index: 1000;
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+
+      width: calc(100% - 30px);
+      max-width: 1200px;
+
+      top: 0;
       height: 60px;
+      padding: 0 20px;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      z-index: 1000;
+      transition: all 0.35s ease;
     }
 
-    .logo { display: flex; align-items: center; gap: 10px; }
+    /* === POSISI AWAL (NYATU) === */
+    header.top {
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+      width: 100%;
+    }
+
+    /* === SAAT SCROLL (FLOATING) === */
+    header.floating {
+      top: 12px;
+      background: rgba(173, 216, 230, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
     .logo-img { width: 55px; height: auto; object-fit: contain; }
     .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
     .logo-main { font-size: 22px; font-weight: 600; color: #004080; }
@@ -464,16 +497,16 @@
 
   <!-- HEADER -->
   <header>
-    <div class="logo">
-      <img src="TrishaLand.webp" alt="Logo TrishaLand" class="logo-img">
+    <a class="logo" href="index.html" aria-label="Trishaland - Beranda">
+      <img src="images/TrishaLand.webp" alt="Logo TrishaLand" class="logo-img">
       <div class="logo-text">
         <div class="logo-main">Trishaland</div>
         <div class="logo-sub">Fansite Trisha JKT48</div>
       </div>
-    </div>
+    </a>
 
     <div class="mobile-logo">
-      <img src="TrishaLandMobile.webp" alt="Logo TrishaLand Mobile">
+      <img src="images/TrishaLandMobile.webp" alt="Logo TrishaLand Mobile">
     </div>
 
 <nav>
@@ -3083,8 +3116,8 @@ function spinRoulette() {
     // Simpan nama
     document.getElementById("rouletteResultName").innerText = "Kamu dapat: " + picked;
 
-    // Ganti foto member (nama file format: lowercase + "2sr.jpg")
-    let fileName = picked.toLowerCase() + "2sr.jpg";
+    // Ganti foto member (nama file format: images/ + lowercase + "2sr.jpg")
+    let fileName = "images/" + picked.toLowerCase() + "2sr.jpg";
     document.getElementById("memberPhoto").src = fileName;
 
     // Tutup popup awal
@@ -3173,23 +3206,23 @@ function closeIdnMasakSelect() {
 let selectedMember = "";
 
 const memberImages = {
-    "Aralie": "aralie2sr.jpg",
-    "Lily": "lily2sr.jpg",
-    "Delynn": "delynn2sr.jpg",
-    "Trisha": "trisha2sr.jpg",
-    "Moreen": "moreen2sr.jpg",
-    "Shasa": "shasa2sr.jpg",
-    "Erine": "erine2sr.jpg",
-    "Oline": "oline2sr.jpg",
-    "Kimmy": "kimmy2sr.jpg",
-    "Regie": "regie2sr.jpg",
-    "Lana": "lana2sr.jpg",
-    "Nala": "nala2sr.jpg",
-    "Nachia": "nachia2sr.jpg",
-    "Fritzy": "fritzy2sr.jpg",
-    "Ribka": "ribka2sr.jpg",
-    "Levi": "levi2sr.jpg",
-    "Nayla": "nayla2sr.jpg"
+    "Aralie": "images/aralie2sr.jpg",
+    "Lily": "images/lily2sr.jpg",
+    "Delynn": "images/delynn2sr.jpg",
+    "Trisha": "images/trisha2sr.jpg",
+    "Moreen": "images/moreen2sr.jpg",
+    "Shasa": "images/shasa2sr.jpg",
+    "Erine": "images/erine2sr.jpg",
+    "Oline": "images/oline2sr.jpg",
+    "Kimmy": "images/kimmy2sr.jpg",
+    "Regie": "images/regie2sr.jpg",
+    "Lana": "images/lana2sr.jpg",
+    "Nala": "images/nala2sr.jpg",
+    "Nachia": "images/nachia2sr.jpg",
+    "Fritzy": "images/fritzy2sr.jpg",
+    "Ribka": "images/ribka2sr.jpg",
+    "Levi": "images/levi2sr.jpg",
+    "Nayla": "images/nayla2sr.jpg"
 };
 
 // buka popup pilih member
@@ -3241,7 +3274,7 @@ function close2SPopup(){
 }
 
 // Siapkan audio
-let bgMusic = new Audio("bm.mp3");
+let bgMusic = new Audio("audio/bm.mp3");
 bgMusic.loop = true;
 bgMusic.volume = 0.5;
 
@@ -3254,5 +3287,21 @@ document.body.addEventListener("click", function startMusic() {
 });
 
 </script>
+  <script>
+    // Header: floating saat scroll (samakan di semua halaman)
+    (function () {
+      var header = document.querySelector("header");
+      if (!header) return;
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 50) {
+          header.classList.add("floating");
+          header.classList.remove("top");
+        } else {
+          header.classList.add("top");
+          header.classList.remove("floating");
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

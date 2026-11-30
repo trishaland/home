@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lukisan Trisha</title>
-  <link rel="icon" type="image/png" href="TrishaLand.webp">
+  <link rel="icon" type="image/png" href="images/TrishaLand.webp">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
 
   <style>
@@ -26,16 +26,49 @@
 
     /* HEADER */
     header {
-      position: fixed; top: 0; left: 0;
-      width: 100%;
-      background: rgba(173, 216, 230, 0.8);
-      backdrop-filter: blur(8px);
-      padding: 15px 20px;
-      display: flex; justify-content: space-between; align-items: center;
-      z-index: 1000;
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+
+      width: calc(100% - 30px);
+      max-width: 1200px;
+
+      top: 0;
       height: 60px;
+      padding: 0 20px;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      z-index: 1000;
+      transition: all 0.35s ease;
     }
-    .logo { display: flex; align-items: center; gap: 10px; }
+
+    /* === POSISI AWAL (NYATU) === */
+    header.top {
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+      width: 100%;
+    }
+
+    /* === SAAT SCROLL (FLOATING) === */
+    header.floating {
+      top: 12px;
+      background: rgba(173, 216, 230, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
     .logo-img { width: 55px; height: auto; object-fit: contain; }
     .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
     .logo-main { font-size: 22px; font-weight: 600; color: #004080; }
@@ -341,14 +374,14 @@ h1 {
 <body>
   <!-- HEADER -->
   <header>
-    <div class="logo">
-      <img src="TrishaLand.webp" alt="Logo TrishaLand" class="logo-img">
+    <a class="logo" href="index.html" aria-label="Trishaland - Beranda">
+      <img src="images/TrishaLand.webp" alt="Logo TrishaLand" class="logo-img">
       <div class="logo-text">
         <div class="logo-main">Trishaland</div>
         <div class="logo-sub">Fansite Trisha JKT48</div>
       </div>
-    </div>
-    <div class="mobile-logo"><img src="TrishaLandMobile.webp" alt="Logo TrishaLand Mobile"></div>
+    </a>
+    <div class="mobile-logo"><img src="images/TrishaLandMobile.webp" alt="Logo TrishaLand Mobile"></div>
     <nav>
       <ul>
         <li><a href="index.html">HOME</a></li>
@@ -364,7 +397,7 @@ h1 {
     <!-- ====== HALAMAN AWAL ====== -->
     <div id="intro" class="intro-screen">
       <div class="speech left">Halo, Aku Trisha</div>
-      <img src="trisha.jpg" alt="Trisha">
+      <img src="images/trisha.jpg" alt="Trisha">
       <div class="speech right">Trisha bawa kuas ajaib nih! Pikirin satu member JKT48, nanti Trisha tebak sambil melukis wajahnya!</div>
       <button id="introStartBtn">Ayo Mulai!</button>
     </div>
@@ -375,7 +408,7 @@ h1 {
 
   <!-- 🔹 wadah baru: gambar + teks pertanyaan -->
 <div class="question-container">
-  <img id="questionImage" src="trishalukis1.jpg" alt="Trisha" class="question-img">
+  <img id="questionImage" src="images/trishalukis1.jpg" alt="Trisha" class="question-img">
   
   <!-- area pertanyaan + jawaban di kanan -->
   <div class="question-content">
@@ -637,11 +670,11 @@ function handleMandatoryAnswer(answer) {
   const questionImage = document.getElementById("questionImage");
   if (questionImage) {
     if (displayNumber <= 2) {
-      questionImage.src = "trishalukis1.jpg";
+      questionImage.src = "images/trishalukis1.jpg";
     } else if (displayNumber <= 4) {
-      questionImage.src = "trishalukis2.jpg";
+      questionImage.src = "images/trishalukis2.jpg";
     } else {
-      questionImage.src = "trishalukis3.jpg";
+      questionImage.src = "images/trishalukis3.jpg";
     }
   }
 
@@ -791,11 +824,11 @@ function actuallyAskTrait(trait) {
   const questionImage = document.getElementById("questionImage");
   if (questionImage) {
     if (displayNumber <= 2) {
-      questionImage.src = "trishalukis1.jpg";
+      questionImage.src = "images/trishalukis1.jpg";
     } else if (displayNumber <= 4) {
-      questionImage.src = "trishalukis2.jpg";
+      questionImage.src = "images/trishalukis2.jpg";
     } else {
-      questionImage.src = "trishalukis3.jpg";
+      questionImage.src = "images/trishalukis3.jpg";
     }
   }
 
@@ -923,7 +956,7 @@ questionEl.innerHTML = `<span class="permainan-selesai">Permainan selesai!</span
   else if (member && member.traits.includes("berasal dari gen 13")) prefix = "gen13";
   else prefix = "unknown";
 
-  const imageFile = `${prefix}${winner ? winner.toLowerCase() : "unknown"}.jpg`;
+  const imageFile = `images/${prefix}${winner ? winner.toLowerCase() : "unknown"}.jpg`;
 
   // 💡 tampilkan hasil tanpa trishalukis & tanpa tingkat keyakinan
   resultEl.innerHTML = `
@@ -948,7 +981,7 @@ questionEl.innerHTML = `<span class="permainan-selesai">Permainan selesai!</span
     // munculkan lagi gambar lukisan trisha untuk sesi baru
     if (questionImage) {
       questionImage.style.display = "block";
-      questionImage.src = "trishalukis1.jpg";
+      questionImage.src = "images/trishalukis1.jpg";
     }
   });
 }
@@ -961,6 +994,22 @@ function endGame() {
     : (candidates[0]?.name || "Tidak ditemukan");
   showResult(winner);
 }
+  </script>
+  <script>
+    // Header: floating saat scroll (samakan di semua halaman)
+    (function () {
+      var header = document.querySelector("header");
+      if (!header) return;
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 50) {
+          header.classList.add("floating");
+          header.classList.remove("top");
+        } else {
+          header.classList.add("top");
+          header.classList.remove("floating");
+        }
+      });
+    })();
   </script>
 </body>
 </html>

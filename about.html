@@ -1,16 +1,25 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>About Trisha</title>
-  <link rel="icon" type="image/png" href="TrishaLand.webp">
+  <link rel="icon" type="image/png" href="images/TrishaLand.webp">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
 
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-    html, body { height: 100%; }
+    html,
+    body {
+      height: 100%;
+    }
 
     body {
       font-family: "Poppins", sans-serif;
@@ -29,49 +38,52 @@
       justify-content: center;
     }
 
-/* === HEADER BASE === */
-header {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
+    /* === HEADER BASE === */
+    header {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
 
-  width: calc(100% - 30px);
-  max-width: 1200px;
+      width: calc(100% - 30px);
+      max-width: 1200px;
 
-  top: 0;
-  height: 60px;
-  padding: 0 20px;
+      top: 0;
+      height: 60px;
+      padding: 0 20px;
 
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
 
-  z-index: 1000;
-  transition: all 0.35s ease;
-}
+      z-index: 1000;
+      transition: all 0.35s ease;
+    }
 
-/* === POSISI AWAL (NYATU) === */
-header.top {
-  background: transparent;
-  box-shadow: none;
-  border-radius: 0;
-  width: 100%;
-}
+    /* === POSISI AWAL (NYATU) === */
+    header.top {
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+      width: 100%;
+    }
 
-/* === SAAT SCROLL (FLOATING) === */
-header.floating {
-  top: 12px;
-  background: rgba(173, 216, 230, 0.85);
-  backdrop-filter: blur(10px);
-  border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
-}
+    /* === SAAT SCROLL (FLOATING) === */
+    header.floating {
+      top: 12px;
+      background: rgba(173, 216, 230, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
 
     /* Desktop Logo */
     .logo {
       display: flex;
       align-items: center;
       gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
     }
 
     .logo-img {
@@ -111,76 +123,101 @@ header.floating {
       object-fit: contain;
     }
 
-    nav ul { list-style: none; display: flex; gap: 25px; }
-    nav ul li a {
-      text-decoration: none; color: #000; font-weight: 400; transition: 0.3s;
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
     }
-    nav ul li a:hover { color: #004080; }
 
-/* === DEFAULT (DESKTOP) → HILANGKAN LOVE === */
-.hamburger {
-  display: none;
-}
+    nav ul li a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 400;
+      transition: 0.3s;
+    }
 
-/* === MOBILE ONLY === */
-@media (max-width: 768px) {
+    nav ul li a:hover {
+      color: #004080;
+    }
 
-  /* tampilkan love */
-  .hamburger {
-    display: block;
-    font-size: 28px;
-    cursor: pointer;
-    transition: transform 0.3s ease;
-    user-select: none;
-  }
+    /* === DEFAULT (DESKTOP) → HILANGKAN LOVE === */
+    .hamburger {
+      display: none;
+    }
 
-  /* 💖 Love pink */
-  .hamburger::before {
-    content: "💖";
-    display: inline-block;
-    transition: all 0.4s ease;
-  }
+    /* === MOBILE ONLY === */
+    @media (max-width: 768px) {
 
-  /* 💔 saat diklik */
-  .hamburger.active::before {
-    content: "💔";
-    transform: scale(1.4) rotate(15deg);
-  }
+      /* tampilkan love */
+      .hamburger {
+        display: block;
+        font-size: 28px;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+        user-select: none;
+      }
 
-  /* animasi pecah */
-  .hamburger.active {
-    animation: lovePop 0.4s ease;
-  }
+      /* 💖 Love pink */
+      .hamburger::before {
+        content: "💖";
+        display: inline-block;
+        transition: all 0.4s ease;
+      }
 
-  @keyframes lovePop {
-    0% { transform: scale(1); }
-    40% { transform: scale(1.6) rotate(-10deg); }
-    70% { transform: scale(0.9) rotate(5deg); }
-    100% { transform: scale(1); }
-  }
+      /* 💓 saat dibuka */
+      .hamburger.active::before {
+        content: "💓";
+        transform: scale(1.4) rotate(15deg);
+      }
 
-  /* NAV MOBILE (punya kamu, tetap) */
-  nav ul {
-    display: none;
-    position: absolute;
-    top: 60px; right: 20px;
-    background: #add8e6;
-    flex-direction: column;
-    gap: 15px;
-    padding: 20px;
-    border-radius: 10px;
-  }
+      /* animasi pecah */
+      .hamburger.active {
+        animation: lovePop 0.4s ease;
+      }
 
-  nav ul.active {
-    display: flex;
-  }
-}
+      @keyframes lovePop {
+        0% {
+          transform: scale(1);
+        }
+
+        40% {
+          transform: scale(1.6) rotate(-10deg);
+        }
+
+        70% {
+          transform: scale(0.9) rotate(5deg);
+        }
+
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* NAV MOBILE (punya kamu, tetap) */
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        background: #add8e6;
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+        border-radius: 10px;
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+    }
 
     /* HERO SLIDER */
-.hero-wrap {
-  margin-top: 0; /* 🔥 hapus jarak */
-  flex: 1;
-}
+    .hero-wrap {
+      margin-top: 0;
+      /* 🔥 hapus jarak */
+      flex: 1;
+    }
+
     .hero-slider {
       position: relative;
       overflow: hidden;
@@ -188,12 +225,18 @@ header.floating {
       padding: 40px 0;
       flex: 1;
     }
-    .viewport { width: 100%; overflow: hidden; }
+
+    .viewport {
+      width: 100%;
+      overflow: hidden;
+    }
+
     .slides {
       display: flex;
-      transition: transform 600ms cubic-bezier(.22,.9,.32,1);
+      transition: transform 600ms cubic-bezier(.22, .9, .32, 1);
       will-change: transform;
     }
+
     .slide {
       min-width: 100%;
       display: flex;
@@ -203,18 +246,41 @@ header.floating {
       gap: 30px;
       color: #fff;
     }
-    .slide-left { flex: 1; max-width: 640px; }
+
+    .slide-left {
+      flex: 1;
+      max-width: 640px;
+    }
+
     .slide-left .label {
       display: inline-block;
-      background: rgba(255,255,255,0.25);
+      background: rgba(255, 255, 255, 0.25);
       padding: 6px 12px;
       border-radius: 6px;
       font-weight: 600;
       margin-bottom: 18px;
     }
-    .slide-left h1 { font-size: 2.4rem; line-height: 1.1; margin-bottom: 18px; font-weight: 700; }
-    .slide-left p { opacity: .95; font-size: 1rem; line-height: 1.6; }
-    .slide-right { flex: 0 0 360px; display: flex; align-items: flex-end; justify-content: center; }
+
+    .slide-left h1 {
+      font-size: 2.4rem;
+      line-height: 1.1;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .slide-left p {
+      opacity: .95;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .slide-right {
+      flex: 0 0 360px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
     .slide-right img {
       width: 100%;
       height: auto;
@@ -224,19 +290,48 @@ header.floating {
       pointer-events: none;
     }
 
-    .dots { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; z-index: 20; }
-    .dots button {
-      width: 10px; height: 10px;
-      margin: 0 6px; border-radius: 50%;
-      border: 0; background: rgba(255,255,255,0.45); cursor: pointer;
+    .dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 16px;
+      text-align: center;
+      z-index: 20;
     }
-    .dots button.active { background: #fff; }
+
+    .dots button {
+      width: 10px;
+      height: 10px;
+      margin: 0 6px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+    }
+
+    .dots button.active {
+      background: #fff;
+    }
 
     @media (max-width: 768px) {
-      .slide { flex-direction: column; text-align: center; padding: 36px 5%; }
-      .slide-right { margin-top: 22px; flex: 0 0 auto; }
-      .slide-right img { width: 70%; }
-      .slide-left h1 { font-size: 1.4rem; }
+      .slide {
+        flex-direction: column;
+        text-align: center;
+        padding: 36px 5%;
+      }
+
+      .slide-right {
+        margin-top: 22px;
+        flex: 0 0 auto;
+      }
+
+      .slide-right img {
+        width: 70%;
+      }
+
+      .slide-left h1 {
+        font-size: 1.4rem;
+      }
     }
 
     /* ABOUT SECTION */
@@ -279,7 +374,7 @@ header.floating {
       width: 100%;
       max-width: 400px;
       border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     }
 
     .about-cta {
@@ -341,12 +436,13 @@ header.floating {
       align-items: center;
       padding: 50px 0;
     }
+
     .video-section iframe {
       width: 90%;
       aspect-ratio: 16 / 9;
       border: none;
       border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
 
     /* FOOTER */
@@ -356,6 +452,7 @@ header.floating {
       padding: 50px 20px 20px;
       margin-top: auto;
     }
+
     .footer-container {
       display: flex;
       flex-wrap: wrap;
@@ -364,1094 +461,1189 @@ header.floating {
       margin: 0 auto;
       gap: 30px;
     }
-    .footer-column { flex: 1; min-width: 200px; }
+
+    .footer-column {
+      flex: 1;
+      min-width: 200px;
+    }
+
     .footer-column h3 {
       font-size: 1.2rem;
       margin-bottom: 15px;
       color: #ffdd57;
     }
-    .footer-column ul { list-style: none; padding: 0; }
-    .footer-column ul li { margin-bottom: 10px; }
-    .footer-column ul li a {
-      text-decoration: none; color: white; transition: color 0.3s;
+
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
     }
-    .footer-column ul li a:hover { color: #ffdd57; }
+
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-column ul li a {
+      text-decoration: none;
+      color: white;
+      transition: color 0.3s;
+    }
+
+    .footer-column ul li a:hover {
+      color: #ffdd57;
+    }
+
     .footer-bottom {
       text-align: center;
       margin-top: 30px;
       font-size: 0.9rem;
-      border-top: 1px solid rgba(255,255,255,0.2);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
       padding-top: 15px;
     }
 
-.social-icons {
-  text-align: center;
-  margin-top: 20px;
-}
-
-.social-icons a img {
-  width: 36px;
-  height: 36px;
-  margin: 0 8px;
-  vertical-align: middle;
-  transition: transform 0.25s ease;
-}
-
-.social-icons a img:hover {
-  transform: scale(1.15);
-}
-
-/* ====== REKAP + FLIPCARD SECTION ====== */
-.flipcard-section {
-  text-align: center;
-  padding: 70px 20px;
-  background: #f0f8ff;
-}
-
-.flipcard-section h2 {
-  font-size: 2rem;
-  color: #1a5cff;
-  margin-bottom: 10px;
-  font-weight: 700;
-}
-
-/* sub text */
-.rekap-sub {
-  margin-bottom: 30px;
-  font-size: 0.95rem;
-  color: #666;
-}
-
-/* ===== WRAPPER ===== */
-.rekap-wrapper {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 40px;
-  flex-wrap: wrap;
-}
-
-/* ===== REKAP INFO ===== */
-.rekap-info {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  background: #fff;
-  padding: 25px 35px;
-  border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-}
-
-.info-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 1.1rem;
-  color: #003366;
-  font-weight: 600;
-}
-
-.info-item img {
-  width: 36px;
-  height: 36px;
-}
-
-/* ===== GRID CARD ===== */
-.flipcard-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 25px;
-  width: 100%;
-  max-width: 700px;
-}
-
-/* ===== CARD WRAPPER ===== */
-.flip-card {
-  width: 100%;
-  max-width: 260px;
-  aspect-ratio: 4 / 5;
-  perspective: 1000px;
-  border-radius: 20px;
-  position: relative; /* 🔥 penting */
-  transition: transform 0.25s ease;
-}
-
-.flip-card:hover {
-  transform: translateY(-8px) scale(1.02);
-}
-
-/* ===== INNER ===== */
-.flip-card-inner {
-  width: 100%;
-  height: 100%;
-  border-radius: 20px;
-  transform-style: preserve-3d;
-  transition: transform 0.6s cubic-bezier(.22,1,.36,1);
-  position: relative;
-}
-
-/* ===== FRONT & BACK ===== */
-.flip-card-front,
-.flip-card-back {
-  position: absolute;
-  inset: 0; /* 🔥 fix utama */
-  width: 100%;
-  height: 100%;
-  border-radius: 20px;
-  backface-visibility: hidden;
-  overflow: hidden;
-}
-
-/* ===== FRONT ===== */
-.flip-card-front {
-  display: flex;
-  flex-direction: column;
-  background: #ffffff;
-  border: 2px solid #dbe8ff;
-  box-shadow: 0 8px 20px rgba(120,150,255,0.15);
-}
-
-.flip-card-front img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain; /* 🔥 ga kepotong */
-  background: #f5f8ff; /* biar ga keliatan kosong banget */
-}
-
-.flip-card-front {
-  display: flex;
-  flex-direction: column;
-}
-
-.flip-card-front img {
-  flex: 1;
-}
-
-/* caption (NO absolute!) */
-.flip-card-front .caption {
-  height: 25%;
-  background: linear-gradient(135deg, #6ea8ff, #8ec5ff);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-  font-size: 0.95rem;
-  text-align: center;
-  padding: 6px;
-}
-
-/* ===== BACK ===== */
-.flip-card-back {
-  background: #ffffff;
-  color: #003366;
-  transform: rotateY(180deg);
-
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-start;
-
-  padding: 18px;
-  font-size: 0.9rem;
-  line-height: 1.6;
-
-  overflow-y: auto;
-  scrollbar-width: none;
-}
-
-.flip-card-back::-webkit-scrollbar {
-  display: none;
-}
-
-/* TEXT */
-.flip-card-back strong {
-  color: #002244;
-}
-
-.flip-card-back .back-title {
-  font-weight: 700;
-  margin-bottom: 8px;
-  text-align: center;
-  width: 100%;
-}
-
-/* ===== FLIP ACTION ===== */
-.flip-card.flipped .flip-card-inner {
-  transform: rotateY(180deg);
-}
-
-  .rekap-info {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    width: 90%;
-  }
-
-/* DEFAULT (mobile dulu) */
-.flipcard-container {
-  display: grid;
-  grid-template-columns: 1fr; /* ✅ 1 kolom */
-  gap: 25px;
-}
-
-/* TABLET / DESKTOP */
-@media (min-width: 768px) {
-  .flipcard-container {
-    grid-template-columns: repeat(2, 1fr); /* ✅ baru jadi 2 kolom */
-  }
-}
-
-  .flip-card {
-    width: 90%;
-    max-width: 360px;
-    aspect-ratio: 4 / 5; /* 🔥 tetap konsisten */
-  }
-
-  .flip-card-back {
-    font-size: 0.85rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .flipcard-container {
-    grid-template-columns: 1fr; /* mobile jadi 1 */
-  }
-}
-
-/* 🎡 TIMELINE TRISHA */
-.timeline-trisha {
-  background: #f0f8ff;
-  text-align: center;
-  padding: 80px 20px;
-}
-
-.timeline-trisha h2 {
-  font-size: 2rem;
-  color: #1a5cff;
-  margin-bottom: 40px;
-  font-weight: 700;
-}
-
-/* Wrapper kiri-kanan */
-.timeline-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 60px;
-  flex-wrap: wrap;
-}
-
-/* Roda */
-.wheel-wrapper {
-  position: relative;
-  width: 500px;
-  height: 500px;
-}
-
-#wheelCanvas {
-  border-radius: 50%;
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
-  box-shadow: 0 0 8px rgba(0,0,0,0.15);
-}
-
-/* 🎯 PANAH PUTIH — SELALU ARAH KE RODA */
-.arrow {
-  position: absolute;
-  right: -14px; /* pas di tepi roda */
-  top: 50%;
-  transform: translateY(-50%) rotate(180deg); /* arahkan ke roda */
-  width: 0;
-  height: 0;
-  border-top: 14px solid transparent;
-  border-bottom: 14px solid transparent;
-  border-right: 22px solid #fff; /* lancip ke arah roda */
-  filter: drop-shadow(0 0 3px rgba(0,0,0,0.25));
-  z-index: 5;
-}
-
-/* Titik tengah roda */
-.wheel-center {
-  position: absolute;
-  width: 45px;
-  height: 45px;
-  background: #fff;
-  border-radius: 50%;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  box-shadow: inset 0 0 6px rgba(0,0,0,0.1), 0 0 5px rgba(0,0,0,0.1);
-  pointer-events: none;
-}
-
-/* Info kanan */
-.event-info {
-  max-width: 400px;
-  text-align: left;
-  background: #ffffff;
-  padding: 25px 30px;
-  border-radius: 16px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-}
-
-.event-info h3 {
-  font-size: 1.3rem;
-  color: #003366;
-  margin-bottom: 10px;
-}
-
-.event-info p {
-  font-size: 0.95rem;
-  color: #333;
-  line-height: 1.6;
-}
-
-/* 📱 RESPONSIF UNTUK MOBILE */
-@media (max-width: 768px) {
-  .timeline-wrapper {
-    flex-direction: column;
-    gap: 30px;
-    align-items: center;
-  }
-
-  /* 🔵 Ukuran roda diatur supaya pas di box */
-  .wheel-wrapper {
-    width: 230px;
-    height: 230px;
-    position: relative;
-    overflow: hidden; /* biar panah gak keluar */
-  }
-
-  #wheelCanvas {
-    width: 230px;
-    height: 230px;
-  }
-
-  /* 🔽 Panah putih versi mobile — tetap arah ke roda */
-  .arrow {
-    right: -10px; /* agak mendekat ke roda */
-    border-top: 12px solid transparent;
-    border-bottom: 12px solid transparent;
-    border-right: 18px solid #fff;
-    transform: translateY(-50%) rotate(180deg);
-    border-left: none !important; /* pastikan panah lama dihapus */
-  }
-
-  .wheel-center {
-    width: 45px;
-    height: 45px;
-  }
-
-  /* 🗨️ Pesan di tengah tapi ada jarak aman dari pinggir */
-  .event-info {
-    text-align: left;
-    padding: 20px;
-    margin: 0 20px;
-    border-radius: 16px;
-  }
-
-  .timeline-trisha h2 {
-    text-align: center;
-    margin-bottom: 20px;
-  }
-}
-
-/* 🔵 Garis Timeline Horizontal di bawah wheel */
-.timeline-horizontal {
-  width: 100%;
-  overflow-x: auto;
-  padding: 30px 0;
-  background: #eaf4ff;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch; /* biar scroll di HP super halus */
-}
-
-.timeline-horizontal::-webkit-scrollbar {
-  display: none;
-}
-
-.timeline-scroll {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 60px;
-  padding: 0 8%;
-  position: relative;
-
-  /* 🌈 Scroll Snap = berhenti pas di tengah event */
-  scroll-snap-type: x mandatory;
-}
-
-.timeline-event {
-  scroll-snap-align: center;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  cursor: pointer;
-  transition: transform 0.3s ease;
-}
-
-.timeline-event:hover {
-  transform: translateY(-8px);
-}
-
-.timeline-event img {
-  width: 80px;
-  height: 80px;
-  object-fit: cover;
-  border: 3px solid #1a5cff;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-  margin-bottom: 10px;
-}
-
-.timeline-event p {
-  font-size: 0.9rem;
-  color: #003366;
-  font-weight: 600;
-  text-align: center;
-  width: 100px;
-}
-
-/* 📱 Responsif */
-@media (max-width: 768px) {
-  .timeline-scroll {
-    gap: 35px;
-    padding: 0 20px;
-  }
-  .timeline-event img {
-    width: 60px;
-    height: 60px;
-  }
-  .timeline-event p {
-    font-size: 0.75rem;
-    width: 80px;
-  }
-}
-
-.timeline-event.active img {
-  border-color: #ff85a1;
-  box-shadow: 0 0 12px rgba(255,133,161,0.6);
-  transform: scale(1.1);
-}
-.timeline-event.active p {
-  color: #ff85a1;
-}
-
-/* 🎠 TRISHA ACTIVITIES SECTION */
-.trisha-activities {
-  background: #f6f8ff;
-  text-align: center;
-  padding: 80px 20px 60px;
-  font-family: 'Poppins', sans-serif;
-}
-
-.trisha-activities h2 {
-  font-size: 3rem;        /* 🔥 ubah dari 2.3rem → 3rem biar lebih besar di desktop */
-  color: #2a2a7f;
-  margin-bottom: 15px;    /* sedikit lebih lega di bawahnya */
-  font-weight: 800;       /* biar teksnya lebih tegas */
-}
-
-.trisha-activities h2 span {
-  color: #6a7cff;
-}
-
-.trisha-activities .desc {
-  color: #666;
-  max-width: 600px;
-  margin: 0 auto 35px;
-  font-size: 1rem;
-  text-align: center;
-  padding: 0 25px;
-  line-height: 1.6;
-  transform: translateX(-5px);
-}
-
-/* 📱 Mobile */
-@media (max-width: 768px) {
-  .trisha-activities h2 {
-    font-size: 2rem;       /* 📱 ubah dari 1.4rem → 2rem supaya tetap kelihatan besar */
-  }
-  .trisha-activities .desc {
-    font-size: 0.85rem;
-    padding: 0 20px;
-    margin-bottom: 25px;
-    transform: translateX(-8px);
-  }
-}
-
-/* 🎯 CONTAINER KONTEN AKTIFITAS */
-.activity-content {
-  background: #fff;
-  border-radius: 20px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-  padding: 50px 40px;
-  max-width: 1100px;
-  margin: 0 auto;
-  text-align: left;
-  min-height: 500px;
-  box-sizing: border-box;
-}
-
-.content-section {
-  display: none;
-  animation: fadeIn 0.4s ease;
-}
-
-.content-section.active {
-  display: block;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (max-width: 768px) {
-  .activity-content {
-    padding: 40px 20px;
-    min-height: 600px;
-  }
-}
-
-/* 🌈 BUTTONS WRAPPER */
-.activity-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 25px;
-  margin-top: 40px;
-}
-
-/* 🌟 TOMBOL EMOJI */
-.activity-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 120px;
-  height: 120px;
-  border-radius: 22px;
-  border: none;
-  cursor: pointer;
-  color: white;
-  font-weight: 700;
-  font-family: "Poppins", sans-serif;
-  transition: all 0.25s ease;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
-}
-
-.activity-btn .emoji {
-  font-size: 2.4rem;
-  margin-bottom: 8px;
-}
-
-.activity-btn .label {
-  font-size: 0.95rem;
-}
-
-/* 🎨 Warna dasar (pastel Trishaland) */
-.activity-btn.rekapshow { background-color: #66C3FF; }  /* biru muda */
-.activity-btn.timeline  { background-color: #FFD56B; }  /* kuning muda */
-.activity-btn.hashtag   { background-color: #B084F6; }  /* ungu muda */
-.activity-btn.pesan     { background-color: #FF85A1; }  /* pink muda */
-
-/* 💫 Warna aktif (lebih kontras + glow) */
-.activity-btn.active.rekapshow {
-  background-color: #007BFF;
-  box-shadow: 0 0 20px rgba(0,123,255,0.6);
-}
-
-.activity-btn.active.timeline {
-  background-color: #FFB300;
-  box-shadow: 0 0 20px rgba(255,179,0,0.6);
-}
-
-.activity-btn.active.hashtag {
-  background-color: #7A3EF5;
-  box-shadow: 0 0 20px rgba(122,62,245,0.6);
-}
-
-.activity-btn.active.pesan {
-  background-color: #FF3E6C;
-  box-shadow: 0 0 20px rgba(255,62,108,0.6);
-}
-
-/* ✨ Efek tombol aktif */
-.activity-btn.active {
-  position: relative;
-  transform: translateY(-3px);
-  outline: 3px solid rgba(255,255,255,0.4);
-  transition: all 0.3s ease;
-}
-
-/* 🌟 Indikator titik bawah aktif */
-.activity-btn.active::after {
-  content: "";
-  position: absolute;
-  bottom: 8px;
-  width: 10px;
-  height: 10px;
-  background: #fff;
-  border-radius: 50%;
-  box-shadow: 0 0 10px rgba(255,255,255,0.9);
-  animation: pulseDot 1.2s infinite ease-in-out;
-}
-
-/* ✨ Animasi titik aktif */
-@keyframes pulseDot {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.4); opacity: 0.6; }
-}
-
-/* 📱 RESPONSIF MOBILE */
-@media (max-width: 768px) {
-  .activity-buttons {
-    justify-content: space-between; /* biar pas 4 sejajar */
-    gap: 6px;
-    margin-top: 25px;
-    padding: 0 8px;
-  }
-
-  .activity-btn {
-    width: 68px;          /* kecilin dikit biar muat semua */
-    height: 68px;
-    border-radius: 16px;
-    flex-shrink: 0;
-  }
-
-  .activity-btn .emoji {
-    font-size: 2.6rem;    /* proporsional sama ukuran tombol */
-    margin-bottom: 0;
-  }
-
-  .activity-btn .label {
-    display: none;        /* tetap hilang di mobile */
-  }
-
-  /* 🔵 Titik indikator aktif */
-  .activity-btn.active::after {
-    bottom: 4px;
-    width: 7px;
-    height: 7px;
-  }
-
-  /* ✨ Tambah jarak antara tombol & konten */
-  .activity-content {
-    margin-top: 35px;     /* beri spasi biar tidak nempel */
-  }
-}
-
-.activity-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 25px;
-  margin-bottom: 60px; /* 🆕 jarak lebih lega di desktop */
-}
-
-/* 📱 Mobile: tetap rapat supaya pas di layar */
-@media (max-width: 768px) {
-  .activity-grid {
-    margin-bottom: 35px; /* 🧩 lebih kecil biar pas di mobile */
-  }
-}
-
-/* 🎯 HASHTAG SECTION */
-.trisha-hashtag {
-  background: #f0f6ff;
-  text-align: center;
-  padding: 80px 20px;
-  font-family: 'Poppins', sans-serif;
-}
-
-.trisha-hashtag h2 {
-  font-size: 2.4rem;
-  color: #2a2a7f;
-  margin-bottom: 10px;
-  font-weight: 700;
-}
-
-.trisha-hashtag h2 span {
-  color: #6a7cff;
-}
-
-.trisha-hashtag .desc {
-  color: #666;
-  max-width: 600px;
-  margin: 0 auto 40px;
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-/* GRID */
-.hashtag-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 25px;
-  justify-content: center;
-  align-items: start;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-/* CARD */
-.hashtag-card {
-  background: #ffffff;
-  border-radius: 16px;
-  padding: 25px 10px;
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #333;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-  transition: all 0.3s ease;
-  cursor: pointer;
-  overflow: hidden;
-  position: relative;
-}
-
-.hashtag-card span {
-  display: block;
-  transition: transform 0.3s ease;
-}
-
-.hashtag-card:hover {
-  transform: scale(1.04);
-  background: #6a7cff;
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
-}
-
-/* DESKRIPSI */
-.desc-box {
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: all 0.4s ease;
-}
-
-.hashtag-card:hover .desc-box,
-.hashtag-card.active .desc-box {
-  max-height: 180px;
-  opacity: 1;
-  margin-top: 10px;
-}
-
-.desc-box p {
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: #fefefe;
-  margin-bottom: 12px;
-}
-
-.desc-box a {
-  display: inline-block;
-  padding: 8px 16px;
-  background: #fff;
-  color: #6a7cff;
-  font-weight: 600;
-  border-radius: 8px;
-  text-decoration: none;
-  transition: 0.25s;
-}
-
-.desc-box a:hover {
-  background: #e8ebff;
-}
-
-/* MOBILE */
-@media (max-width: 768px) {
-  .hashtag-grid {
-    grid-template-columns: 1fr;   /* dari 2 kolom → 1 kolom */
-    gap: 18px;                     /* bisa agak longgar sedikit */
-  }
-
-  .hashtag-card {
-    font-size: 1rem;              /* supaya tetap terbaca jelas */
-    padding: 20px 12px;           /* lebarkan sedikit supaya aman */
-  }
-}
-
-  .desc-box p {
-    font-size: 0.8rem;
-  }
-
-  .hashtag-card:hover {
-    transform: none;
-  }
-
-  .trisha-hashtag h2 {
-    font-size: 1.8rem;
-  }
-
-  .trisha-hashtag .desc {
-    font-size: 0.85rem;
-  }
-}
-
-/* ================= FUN FACT SCROLLING ================= */
-.funfact-scroll {
-  width: 100%;
-  overflow: hidden;
-  background: #f6f8ff;
-  padding: 18px 0;
-  border-top: 1px solid #e3e8ff;
-  border-bottom: 1px solid #e3e8ff;
-  margin: 40px 0;
-}
-
-.scroll-wrapper {
-  white-space: nowrap;
-  overflow: hidden;
-  position: relative;
-}
-
-.scroll-track {
-  display: inline-flex;
-  gap: 14px;
-  padding-left: 100%;
-  animation: scrollLeft 100s linear infinite; /* LEBIH LAMBAT */
-}
-
-/* CHIP RECTANGLE */
-.chip {
-  background: #ffffff;
-  padding: 8px 14px;
-  border-radius: 10px;
-  font-size: 1rem;
-  font-weight: 400;
-  color: #2f2f5a;
-  border: 1px solid #dcdffe;
-  box-shadow: 0 2px 5px rgba(190, 195, 255, 0.3);
-  display: inline-block;
-  white-space: nowrap;
-}
-
-/* Animasi scroll */
-@keyframes scrollLeft {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-100%); }
-}
-
-/* MOBILE */
-@media (max-width: 768px) {
-  .chip {
-    font-size: 0.9rem;
-    padding: 7px 12px;
-  }
-  .scroll-track {
-    animation-duration: 100s; /* lebih lambat lagi di hp */
-  }
-}
-
-/* Pause */
-.scroll-track.paused {
-  animation-play-state: paused;
-}
-
-.member-journey{
-  padding:100px 20px;
-  background:#f2f9fc;
-}
-
-.journey-wrapper{
-  max-width:1000px;
-  margin:auto;
-  display:flex;
-  justify-content:center;
-  gap:80px;
-  flex-wrap:wrap;
-}
-
-.journey-card{
-  text-align:center;
-  position:relative;
-}
-
-/* frame foto */
-.frame{
-  border:1px solid #333;
-  padding:14px;
-  background:#fff;
-}
-
-.frame img {
-  width: 100%;
-  aspect-ratio: 3/4;   /* 🔥 proporsi idol foto */
-  object-fit: cover;
-  border-radius: 10px;
-}
-
-/* caption */
-.caption{
-  margin-top:18px;
-  font-family:Georgia, serif;
-}
-
-.caption h4{
-  font-weight:normal;
-  letter-spacing:1px;
-  margin-bottom:6px;
-}
-
-.caption p{
-  font-style:italic;
-  line-height:1.6;
-  font-size:14px;
-}
-
-/* responsive */
-@media(max-width:768px){
-  .journey-wrapper{
-    gap:50px;
-  }
-  .frame img{
-    width:220px;
-  }
-}
-
-.caption{
-  margin-top:22px;
-  text-align:center;
-}
-
-.caption .year{
-  font-size:13px;
-  letter-spacing:2px;
-  color:#7aaecf;
-}
-
-.caption h4{
-  margin:8px 0 6px;
-  font-size:18px;
-  font-weight:600;
-}
-
-.caption p{
-  font-size:14px;
-  line-height:1.6;
-  color:#555;
-}
-
-.frame{
-  border:1px solid #333;
-  padding:14px;
-  background:#fff;
-  transition:transform .4s ease, box-shadow .4s ease;
-  cursor:pointer;
-}
-
-.frame:hover{
-  transform:translateY(-10px) rotate(-1deg) scale(1.03);
-  box-shadow:0 25px 40px rgba(0,0,0,.15);
-}
-
-.frame img{
-  width:260px;
-  display:block;
-  transition:transform .4s ease;
-}
-
-.frame:hover img{
-  transform:scale(1.05);
-}
-
-/* 💖 CUTE FRAME UPGRADE */
-.cute-frame {
-  position: relative;
-  border: 2px solid #ffb6c1;
-  border-radius: 16px;
-  padding: 12px;
-  background: #fff0f5;
-  box-shadow: 0 6px 18px rgba(255, 182, 193, 0.4);
-  transition: all 0.4s ease;
-}
-
-/* 💕 LOVE DECORATION */
-.cute-frame::before {
-  content: "💖 💗 💕";
-  position: absolute;
-  top: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 14px;
-  opacity: 0.8;
-}
-
-/* ✨ HOVER EFFECT */
-.cute-frame:hover {
-  transform: translateY(-12px) scale(1.05) rotate(-1deg);
-  box-shadow: 0 18px 35px rgba(255, 105, 180, 0.5);
-}
-
-/* 🎀 IMAGE INSIDE */
-.cute-frame img {
-  border-radius: 10px;
-}
-
-/* 💫 CAPTION UPGRADE */
-.member-journey .caption h4 {
-  color: #ff69b4;
-}
-
-.member-journey .caption .year {
-  color: #ff85a1;
-}
-
-.journey-wrapper {
-  display: flex;
-  justify-content: center;
-  gap: 60px;
-  flex-wrap: wrap;
-}
-
-.member-journey {
-  background: linear-gradient(180deg, #fdf6ff, #f0f8ff);
-}
-
-/* cute upgrade */
-.flip-card-inner {
-  border-radius: 20px;
-  transition: transform 0.6s ease;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
-}
-
-/* hover desktop */
-.flip-card:hover .flip-card-inner {
-  transform: rotateY(180deg);
-}
-
-/* glow cute */
-.flip-card:hover {
-  transform: translateY(-8px) scale(1.02);
-}
-
-.flip-card-back {
-  overflow-y: auto;
-  scrollbar-width: none;
-}
-
-.flip-card-back::-webkit-scrollbar {
-  display: none;
-}
-
-.flip-card.flipped .flip-card-inner {
-  transform: rotateY(180deg);
-}
-
-@media (hover: hover) {
-  .flip-card:hover .flip-card-inner {
-    transform: rotateY(180deg);
-  }
-}
-</style>
+    .social-icons {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .social-icons a img {
+      width: 36px;
+      height: 36px;
+      margin: 0 8px;
+      vertical-align: middle;
+      transition: transform 0.25s ease;
+    }
+
+    .social-icons a img:hover {
+      transform: scale(1.15);
+    }
+
+    /* ====== REKAP + FLIPCARD SECTION ====== */
+    .flipcard-section {
+      text-align: center;
+      padding: 70px 20px;
+      background: #f0f8ff;
+    }
+
+    .flipcard-section h2 {
+      font-size: 2rem;
+      color: #1a5cff;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    /* sub text */
+    .rekap-sub {
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+      color: #666;
+    }
+
+    /* ===== WRAPPER ===== */
+    .rekap-wrapper {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== REKAP INFO ===== */
+    .rekap-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: #fff;
+      padding: 25px 35px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.1rem;
+      color: #003366;
+      font-weight: 600;
+    }
+
+    .info-item img {
+      width: 36px;
+      height: 36px;
+    }
+
+    /* ===== GRID CARD ===== */
+    .flipcard-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+      width: 100%;
+      max-width: 700px;
+    }
+
+    /* ===== CARD WRAPPER ===== */
+    .flip-card {
+      width: 100%;
+      max-width: 260px;
+      aspect-ratio: 4 / 5;
+      perspective: 1000px;
+      border-radius: 20px;
+      position: relative;
+      /* 🔥 penting */
+      transition: transform 0.25s ease;
+    }
+
+    .flip-card:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    /* ===== INNER ===== */
+    .flip-card-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(.22, 1, .36, 1);
+      position: relative;
+    }
+
+    /* ===== FRONT & BACK ===== */
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      /* 🔥 fix utama */
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      backface-visibility: hidden;
+      overflow: hidden;
+    }
+
+    /* ===== FRONT ===== */
+    .flip-card-front {
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border: 2px solid #dbe8ff;
+      box-shadow: 0 8px 20px rgba(120, 150, 255, 0.15);
+    }
+
+    .flip-card-front img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      /* 🔥 ga kepotong */
+      background: #f5f8ff;
+      /* biar ga keliatan kosong banget */
+    }
+
+    .flip-card-front {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flip-card-front img {
+      flex: 1;
+    }
+
+    /* caption (NO absolute!) */
+    .flip-card-front .caption {
+      height: 25%;
+      background: linear-gradient(135deg, #6ea8ff, #8ec5ff);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-align: center;
+      padding: 6px;
+    }
+
+    /* ===== BACK ===== */
+    .flip-card-back {
+      background: #ffffff;
+      color: #003366;
+      transform: rotateY(180deg);
+
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+
+      padding: 18px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .flip-card-back::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* TEXT */
+    .flip-card-back strong {
+      color: #002244;
+    }
+
+    .flip-card-back .back-title {
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* ===== FLIP ACTION ===== */
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .rekap-info {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 90%;
+    }
+
+    /* DEFAULT (mobile dulu) */
+    .flipcard-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      /* ✅ 1 kolom */
+      gap: 25px;
+    }
+
+    /* TABLET / DESKTOP */
+    @media (min-width: 768px) {
+      .flipcard-container {
+        grid-template-columns: repeat(2, 1fr);
+        /* ✅ baru jadi 2 kolom */
+      }
+    }
+
+    .flip-card {
+      width: 90%;
+      max-width: 360px;
+      aspect-ratio: 4 / 5;
+      /* 🔥 tetap konsisten */
+    }
+
+    .flip-card-back {
+      font-size: 0.85rem;
+    }
+
+
+    @media (max-width: 768px) {
+      .flipcard-container {
+        grid-template-columns: 1fr;
+        /* mobile jadi 1 */
+      }
+    }
+
+    /* 🎡 TIMELINE TRISHA */
+    .timeline-trisha {
+      background: #f0f8ff;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .timeline-trisha h2 {
+      font-size: 2rem;
+      color: #1a5cff;
+      margin-bottom: 40px;
+      font-weight: 700;
+    }
+
+    /* Wrapper kiri-kanan */
+    .timeline-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    /* Roda */
+    .wheel-wrapper {
+      position: relative;
+      width: 500px;
+      height: 500px;
+    }
+
+    #wheelCanvas {
+      border-radius: 50%;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+    }
+
+    /* 🎯 PANAH PUTIH — SELALU ARAH KE RODA */
+    .arrow {
+      position: absolute;
+      right: -14px;
+      /* pas di tepi roda */
+      top: 50%;
+      transform: translateY(-50%) rotate(180deg);
+      /* arahkan ke roda */
+      width: 0;
+      height: 0;
+      border-top: 14px solid transparent;
+      border-bottom: 14px solid transparent;
+      border-right: 22px solid #fff;
+      /* lancip ke arah roda */
+      filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.25));
+      z-index: 5;
+    }
+
+    /* Titik tengah roda */
+    .wheel-center {
+      position: absolute;
+      width: 45px;
+      height: 45px;
+      background: #fff;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.1), 0 0 5px rgba(0, 0, 0, 0.1);
+      pointer-events: none;
+    }
+
+    /* Info kanan */
+    .event-info {
+      max-width: 400px;
+      text-align: left;
+      background: #ffffff;
+      padding: 25px 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .event-info h3 {
+      font-size: 1.3rem;
+      color: #003366;
+      margin-bottom: 10px;
+    }
+
+    .event-info p {
+      font-size: 0.95rem;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* 📱 RESPONSIF UNTUK MOBILE */
+    @media (max-width: 768px) {
+      .timeline-wrapper {
+        flex-direction: column;
+        gap: 30px;
+        align-items: center;
+      }
+
+      /* 🔵 Ukuran roda diatur supaya pas di box */
+      .wheel-wrapper {
+        width: 230px;
+        height: 230px;
+        position: relative;
+        overflow: hidden;
+        /* biar panah gak keluar */
+      }
+
+      #wheelCanvas {
+        width: 230px;
+        height: 230px;
+      }
+
+      /* 🔽 Panah putih versi mobile — tetap arah ke roda */
+      .arrow {
+        right: -10px;
+        /* agak mendekat ke roda */
+        border-top: 12px solid transparent;
+        border-bottom: 12px solid transparent;
+        border-right: 18px solid #fff;
+        transform: translateY(-50%) rotate(180deg);
+        border-left: none !important;
+        /* pastikan panah lama dihapus */
+      }
+
+      .wheel-center {
+        width: 45px;
+        height: 45px;
+      }
+
+      /* 🗨️ Pesan di tengah tapi ada jarak aman dari pinggir */
+      .event-info {
+        text-align: left;
+        padding: 20px;
+        margin: 0 20px;
+        border-radius: 16px;
+      }
+
+      .timeline-trisha h2 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+    }
+
+    /* 🔵 Garis Timeline Horizontal di bawah wheel */
+    .timeline-horizontal {
+      width: 100%;
+      overflow-x: auto;
+      padding: 30px 0;
+      background: #eaf4ff;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      /* biar scroll di HP super halus */
+    }
+
+    .timeline-horizontal::-webkit-scrollbar {
+      display: none;
+    }
+
+    .timeline-scroll {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 60px;
+      padding: 0 8%;
+      position: relative;
+
+      /* 🌈 Scroll Snap = berhenti pas di tengah event */
+      scroll-snap-type: x mandatory;
+    }
+
+    .timeline-event {
+      scroll-snap-align: center;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .timeline-event:hover {
+      transform: translateY(-8px);
+    }
+
+    .timeline-event img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border: 3px solid #1a5cff;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      margin-bottom: 10px;
+    }
+
+    .timeline-event p {
+      font-size: 0.9rem;
+      color: #003366;
+      font-weight: 600;
+      text-align: center;
+      width: 100px;
+    }
+
+    /* 📱 Responsif */
+    @media (max-width: 768px) {
+      .timeline-scroll {
+        gap: 35px;
+        padding: 0 20px;
+      }
+
+      .timeline-event img {
+        width: 60px;
+        height: 60px;
+      }
+
+      .timeline-event p {
+        font-size: 0.75rem;
+        width: 80px;
+      }
+    }
+
+    .timeline-event.active img {
+      border-color: #ff85a1;
+      box-shadow: 0 0 12px rgba(255, 133, 161, 0.6);
+      transform: scale(1.1);
+    }
+
+    .timeline-event.active p {
+      color: #ff85a1;
+    }
+
+    /* 🎠 TRISHA ACTIVITIES SECTION */
+    .trisha-activities {
+      background: #f6f8ff;
+      text-align: center;
+      padding: 80px 20px 60px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .trisha-activities h2 {
+      font-size: 3rem;
+      /* 🔥 ubah dari 2.3rem → 3rem biar lebih besar di desktop */
+      color: #2a2a7f;
+      margin-bottom: 15px;
+      /* sedikit lebih lega di bawahnya */
+      font-weight: 800;
+      /* biar teksnya lebih tegas */
+    }
+
+    .trisha-activities h2 span {
+      color: #6a7cff;
+    }
+
+    .trisha-activities .desc {
+      color: #666;
+      max-width: 600px;
+      margin: 0 auto 35px;
+      font-size: 1rem;
+      text-align: center;
+      padding: 0 25px;
+      line-height: 1.6;
+      transform: translateX(-5px);
+    }
+
+    /* 📱 Mobile */
+    @media (max-width: 768px) {
+      .trisha-activities h2 {
+        font-size: 2rem;
+        /* 📱 ubah dari 1.4rem → 2rem supaya tetap kelihatan besar */
+      }
+
+      .trisha-activities .desc {
+        font-size: 0.85rem;
+        padding: 0 20px;
+        margin-bottom: 25px;
+        transform: translateX(-8px);
+      }
+    }
+
+    /* 🎯 CONTAINER KONTEN AKTIFITAS */
+    .activity-content {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      padding: 50px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: left;
+      min-height: 500px;
+      box-sizing: border-box;
+    }
+
+    .content-section {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .content-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .activity-content {
+        padding: 40px 20px;
+        min-height: 600px;
+      }
+    }
+
+    /* 🌈 BUTTONS WRAPPER */
+    .activity-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    /* 🌟 TOMBOL EMOJI */
+    .activity-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 120px;
+      height: 120px;
+      border-radius: 22px;
+      border: none;
+      cursor: pointer;
+      color: white;
+      font-weight: 700;
+      font-family: "Poppins", sans-serif;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .activity-btn .emoji {
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+    }
+
+    .activity-btn .label {
+      font-size: 0.95rem;
+    }
+
+    /* 🎨 Warna dasar (pastel Trishaland) */
+    .activity-btn.rekapshow {
+      background-color: #66C3FF;
+    }
+
+    /* biru muda */
+    .activity-btn.timeline {
+      background-color: #FFD56B;
+    }
+
+    /* kuning muda */
+    .activity-btn.hashtag {
+      background-color: #B084F6;
+    }
+
+    /* ungu muda */
+    .activity-btn.pesan {
+      background-color: #FF85A1;
+    }
+
+    /* pink muda */
+
+    /* 💫 Warna aktif (lebih kontras + glow) */
+    .activity-btn.active.rekapshow {
+      background-color: #007BFF;
+      box-shadow: 0 0 20px rgba(0, 123, 255, 0.6);
+    }
+
+    .activity-btn.active.timeline {
+      background-color: #FFB300;
+      box-shadow: 0 0 20px rgba(255, 179, 0, 0.6);
+    }
+
+    .activity-btn.active.hashtag {
+      background-color: #7A3EF5;
+      box-shadow: 0 0 20px rgba(122, 62, 245, 0.6);
+    }
+
+    .activity-btn.active.pesan {
+      background-color: #FF3E6C;
+      box-shadow: 0 0 20px rgba(255, 62, 108, 0.6);
+    }
+
+    /* ✨ Efek tombol aktif */
+    .activity-btn.active {
+      position: relative;
+      transform: translateY(-3px);
+      outline: 3px solid rgba(255, 255, 255, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    /* 🌟 Indikator titik bawah aktif */
+    .activity-btn.active::after {
+      content: "";
+      position: absolute;
+      bottom: 8px;
+      width: 10px;
+      height: 10px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+      animation: pulseDot 1.2s infinite ease-in-out;
+    }
+
+    /* ✨ Animasi titik aktif */
+    @keyframes pulseDot {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.4);
+        opacity: 0.6;
+      }
+    }
+
+    /* 📱 RESPONSIF MOBILE */
+    @media (max-width: 768px) {
+      .activity-buttons {
+        justify-content: space-between;
+        /* biar pas 4 sejajar */
+        gap: 6px;
+        margin-top: 25px;
+        padding: 0 8px;
+      }
+
+      .activity-btn {
+        width: 68px;
+        /* kecilin dikit biar muat semua */
+        height: 68px;
+        border-radius: 16px;
+        flex-shrink: 0;
+      }
+
+      .activity-btn .emoji {
+        font-size: 2.6rem;
+        /* proporsional sama ukuran tombol */
+        margin-bottom: 0;
+      }
+
+      .activity-btn .label {
+        display: none;
+        /* tetap hilang di mobile */
+      }
+
+      /* 🔵 Titik indikator aktif */
+      .activity-btn.active::after {
+        bottom: 4px;
+        width: 7px;
+        height: 7px;
+      }
+
+      /* ✨ Tambah jarak antara tombol & konten */
+      .activity-content {
+        margin-top: 35px;
+        /* beri spasi biar tidak nempel */
+      }
+    }
+
+    .activity-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-bottom: 60px;
+      /* 🆕 jarak lebih lega di desktop */
+    }
+
+    /* 📱 Mobile: tetap rapat supaya pas di layar */
+    @media (max-width: 768px) {
+      .activity-grid {
+        margin-bottom: 35px;
+        /* 🧩 lebih kecil biar pas di mobile */
+      }
+    }
+
+    /* 🎯 HASHTAG SECTION */
+    .trisha-hashtag {
+      background: #f0f6ff;
+      text-align: center;
+      padding: 80px 20px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .trisha-hashtag h2 {
+      font-size: 2.4rem;
+      color: #2a2a7f;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .trisha-hashtag h2 span {
+      color: #6a7cff;
+    }
+
+    .trisha-hashtag .desc {
+      color: #666;
+      max-width: 600px;
+      margin: 0 auto 40px;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* GRID */
+    .hashtag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      justify-content: center;
+      align-items: start;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* CARD */
+    .hashtag-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 25px 10px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #333;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hashtag-card span {
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .hashtag-card:hover {
+      transform: scale(1.04);
+      background: #6a7cff;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    /* DESKRIPSI */
+    .desc-box {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: all 0.4s ease;
+    }
+
+    .hashtag-card:hover .desc-box,
+    .hashtag-card.active .desc-box {
+      max-height: 180px;
+      opacity: 1;
+      margin-top: 10px;
+    }
+
+    .desc-box p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #fefefe;
+      margin-bottom: 12px;
+    }
+
+    .desc-box a {
+      display: inline-block;
+      padding: 8px 16px;
+      background: #fff;
+      color: #6a7cff;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.25s;
+    }
+
+    .desc-box a:hover {
+      background: #e8ebff;
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .hashtag-grid {
+        grid-template-columns: 1fr;
+        /* dari 2 kolom → 1 kolom */
+        gap: 18px;
+        /* bisa agak longgar sedikit */
+      }
+
+      .hashtag-card {
+        font-size: 1rem;
+        /* supaya tetap terbaca jelas */
+        padding: 20px 12px;
+        /* lebarkan sedikit supaya aman */
+      }
+    }
+
+    .desc-box p {
+      font-size: 0.8rem;
+    }
+
+    .hashtag-card:hover {
+      transform: none;
+    }
+
+    .trisha-hashtag h2 {
+      font-size: 1.8rem;
+    }
+
+    .trisha-hashtag .desc {
+      font-size: 0.85rem;
+    }
+
+
+    /* ================= FUN FACT SCROLLING ================= */
+    .funfact-scroll {
+      width: 100%;
+      overflow: hidden;
+      background: #f6f8ff;
+      padding: 18px 0;
+      border-top: 1px solid #e3e8ff;
+      border-bottom: 1px solid #e3e8ff;
+      margin: 40px 0;
+    }
+
+    .scroll-wrapper {
+      white-space: nowrap;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .scroll-track {
+      display: inline-flex;
+      gap: 14px;
+      padding-left: 100%;
+      animation: scrollLeft 100s linear infinite;
+      /* LEBIH LAMBAT */
+    }
+
+    /* CHIP RECTANGLE */
+    .chip {
+      background: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 400;
+      color: #2f2f5a;
+      border: 1px solid #dcdffe;
+      box-shadow: 0 2px 5px rgba(190, 195, 255, 0.3);
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    /* Animasi scroll */
+    @keyframes scrollLeft {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-100%);
+      }
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .chip {
+        font-size: 0.9rem;
+        padding: 7px 12px;
+      }
+
+      .scroll-track {
+        animation-duration: 100s;
+        /* lebih lambat lagi di hp */
+      }
+    }
+
+    /* Pause */
+    .scroll-track.paused {
+      animation-play-state: paused;
+    }
+
+    .member-journey {
+      padding: 100px 20px;
+      background: #f2f9fc;
+    }
+
+    .journey-wrapper {
+      max-width: 1000px;
+      margin: auto;
+      display: flex;
+      justify-content: center;
+      gap: 80px;
+      flex-wrap: wrap;
+    }
+
+    .journey-card {
+      text-align: center;
+      position: relative;
+    }
+
+    /* frame foto */
+    .frame {
+      border: 1px solid #333;
+      padding: 14px;
+      background: #fff;
+    }
+
+    .frame img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      /* 🔥 proporsi idol foto */
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    /* caption */
+    .caption {
+      margin-top: 18px;
+      font-family: Georgia, serif;
+    }
+
+    .caption h4 {
+      font-weight: normal;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .caption p {
+      font-style: italic;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    /* responsive */
+    @media(max-width:768px) {
+      .journey-wrapper {
+        gap: 50px;
+      }
+
+      .frame img {
+        width: 220px;
+      }
+    }
+
+    .caption {
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    .caption .year {
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: #7aaecf;
+    }
+
+    .caption h4 {
+      margin: 8px 0 6px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .caption p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    .frame {
+      border: 1px solid #333;
+      padding: 14px;
+      background: #fff;
+      transition: transform .4s ease, box-shadow .4s ease;
+      cursor: pointer;
+    }
+
+    .frame:hover {
+      transform: translateY(-10px) rotate(-1deg) scale(1.03);
+      box-shadow: 0 25px 40px rgba(0, 0, 0, .15);
+    }
+
+    .frame img {
+      width: 260px;
+      display: block;
+      transition: transform .4s ease;
+    }
+
+    .frame:hover img {
+      transform: scale(1.05);
+    }
+
+    /* 💖 CUTE FRAME UPGRADE */
+    .cute-frame {
+      position: relative;
+      border: 2px solid #ffb6c1;
+      border-radius: 16px;
+      padding: 12px;
+      background: #fff0f5;
+      box-shadow: 0 6px 18px rgba(255, 182, 193, 0.4);
+      transition: all 0.4s ease;
+    }
+
+    /* 💕 LOVE DECORATION */
+    .cute-frame::before {
+      content: "💖 💗 💕";
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    /* ✨ HOVER EFFECT */
+    .cute-frame:hover {
+      transform: translateY(-12px) scale(1.05) rotate(-1deg);
+      box-shadow: 0 18px 35px rgba(255, 105, 180, 0.5);
+    }
+
+    /* 🎀 IMAGE INSIDE */
+    .cute-frame img {
+      border-radius: 10px;
+    }
+
+    /* 💫 CAPTION UPGRADE */
+    .member-journey .caption h4 {
+      color: #ff69b4;
+    }
+
+    .member-journey .caption .year {
+      color: #ff85a1;
+    }
+
+    .journey-wrapper {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .member-journey {
+      background: linear-gradient(180deg, #fdf6ff, #f0f8ff);
+    }
+
+    /* cute upgrade */
+    .flip-card-inner {
+      border-radius: 20px;
+      transition: transform 0.6s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    /* hover desktop */
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    /* glow cute */
+    .flip-card:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    .flip-card-back {
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .flip-card-back::-webkit-scrollbar {
+      display: none;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    @media (hover: hover) {
+      .flip-card:hover .flip-card-inner {
+        transform: rotateY(180deg);
+      }
+    }
+  </style>
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {
@@ -1471,26 +1663,26 @@ header.floating {
 
   <!-- HEADER -->
   <header>
-    <div class="logo">
-      <img src="TrishaLand.webp" alt="Logo TrishaLand" class="logo-img">
+    <a class="logo" href="index.html" aria-label="Trishaland - Beranda">
+      <img src="images/TrishaLand.webp" alt="Logo TrishaLand" class="logo-img">
       <div class="logo-text">
         <div class="logo-main">Trishaland</div>
         <div class="logo-sub">Fansite Trisha JKT48</div>
       </div>
-    </div>
+    </a>
 
     <div class="mobile-logo">
-      <img src="TrishaLandMobile.webp" alt="Logo TrishaLand Mobile">
+      <img src="images/TrishaLandMobile.webp" alt="Logo TrishaLand Mobile">
     </div>
 
-<nav>
-  <ul>
-    <li><a href="index.html">HOME</a></li>
-    <li><a href="news.html">NEWS</a></li>
-    <li><a href="about.html" style="color:#ffffff;">ABOUT TRISHA</a></li>
-    <li><a href="corner.html">CORNER</a></li>
-  </ul>
-</nav>
+    <nav>
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="news.html">NEWS</a></li>
+        <li><a href="about.html" style="color:#ffffff;">ABOUT TRISHA</a></li>
+        <li><a href="corner.html">CORNER</a></li>
+      </ul>
+    </nav>
 
     <div class="hamburger">
       <span></span><span></span><span></span>
@@ -1510,7 +1702,7 @@ header.floating {
                 <p>Jumat, 17 April 2026 • 16.30 – 20.30 WIB<br>
               </div>
               <div class="slide-right">
-                <img src="heroabout1.webp" alt="Trisha 1">
+                <img src="images/heroabout1.webp" alt="Trisha 1">
               </div>
             </article>
 
@@ -1518,10 +1710,11 @@ header.floating {
               <div class="slide-left">
                 <div class="label">Meet & Greet</div>
                 <h1>Personal Meet and Greet Festival: LOVE DREAM PASSION</h1>
-                <p>Sabtu, 23 Mei 2026 • 10.00 – 11.00 WIB<br>Sabtu, 23 Mei 2026 • 11.00 – 12.00 WIB<br>Sabtu, 23 Mei 2026 • 17.00 – 18.00 WIB<br>Sabtu, 23 Mei 2026 • 18.00 – 19.00 WIB</p>
+                <p>Sabtu, 23 Mei 2026 • 10.00 – 11.00 WIB<br>Sabtu, 23 Mei 2026 • 11.00 – 12.00 WIB<br>Sabtu, 23 Mei
+                  2026 • 17.00 – 18.00 WIB<br>Sabtu, 23 Mei 2026 • 18.00 – 19.00 WIB</p>
               </div>
               <div class="slide-right">
-                <img src="heroabout2.webp" alt="Trisha 2">
+                <img src="images/heroabout2.webp" alt="Trisha 2">
               </div>
             </article>
 
@@ -1529,10 +1722,11 @@ header.floating {
               <div class="slide-left">
                 <div class="label">2-Shot</div>
                 <h1>Personal Meet and Greet Festival: LOVE DREAM PASSION</h1>
-                <p>Sabtu, 23 Mei 2026 • 15.00 – 16.00 WIB<br><p>Sabtu, 23 Mei 2025 • 16.00 – 17.00 WIB</p>
+                <p>Sabtu, 23 Mei 2026 • 15.00 – 16.00 WIB<br>
+                <p>Sabtu, 23 Mei 2025 • 16.00 – 17.00 WIB</p>
               </div>
               <div class="slide-right">
-                <img src="heroabout3.webp" alt="Trisha 3">
+                <img src="images/heroabout3.webp" alt="Trisha 3">
               </div>
             </article>
           </div>
@@ -1546,462 +1740,504 @@ header.floating {
       </section>
     </div>
 
-<!-- ABOUT SECTION -->
-<section class="about-trisha" aria-label="About Trisha">
-  <div class="about-container">
+    <!-- ABOUT SECTION -->
+    <section class="about-trisha" aria-label="About Trisha">
+      <div class="about-container">
 
-    <div class="about-text">
-      <p>
-        Hellooowww~ 🌻 Aku <b>Jazlynn Agatha Trisha</b>, tapi panggil aja aku Trisha biar lebih akrab yaa! 💫💖
-        Aku lahir tanggal 16 Februari 2011 di Jakarta, masih 15 tahun tapi udah siap banget buat ngejar mimpi aku di JKT48!! YEAYYY 🎉💪
-        <br><br>
+        <div class="about-text">
+          <p>
+            Hellooowww~ 🌻 Aku <b>Jazlynn Agatha Trisha</b>, tapi panggil aja aku Trisha biar lebih akrab yaa! 💫💖
+            Aku lahir tanggal 16 Februari 2011 di Jakarta, masih 15 tahun tapi udah siap banget buat ngejar mimpi aku di
+            JKT48!! YEAYYY 🎉💪
+            <br><br>
 
-        Aku tuh anaknya ceria, rame, tapi juga lembut hati (ciee hehe). Aku suka banget
-        <b>melukis, baca buku sambil denger musik, dan pastinya dance</b>, soalnya dari situ aku bisa nunjukin perasaan aku ke semua orang 🩰🎨📚
-        <br><br>
+            Aku tuh anaknya ceria, rame, tapi juga lembut hati (ciee hehe). Aku suka banget
+            <b>melukis, baca buku sambil denger musik, dan pastinya dance</b>, soalnya dari situ aku bisa nunjukin
+            perasaan aku ke semua orang 🩰🎨📚
+            <br><br>
 
-        Oh iyaaa, aku juga punya sisi unik nih! Aku suka sama
-        <b>ular, serigala, dan kucing 🐍🐺🐱</b> mereka tuh keren banget, kuat tapi elegan, kayak semangat yang pengen aku bawa di JKT48! 💫💗
-        <br><br>
+            Oh iyaaa, aku juga punya sisi unik nih! Aku suka sama
+            <b>ular, serigala, dan kucing 🐍🐺🐱</b> mereka tuh keren banget, kuat tapi elegan, kayak semangat yang
+            pengen aku bawa di JKT48! 💫💗
+            <br><br>
 
-        Aku percaya kalau setiap langkah kecil bisa nganter kita makin deket ke mimpi! 🔍✨ Jadi,
-        <b>doain aku terus yaa</b> supaya bisa kasih yang terbaik dan bikin kalian bangga! Love u all~ 💖
-      </p>
+            Aku percaya kalau setiap langkah kecil bisa nganter kita makin deket ke mimpi! 🔍✨ Jadi,
+            <b>doain aku terus yaa</b> supaya bisa kasih yang terbaik dan bikin kalian bangga! Love u all~ 💖
+          </p>
 
-      <!-- Sosial media icons (dipisah & ditengah) -->
-      <div class="social-icons">
-        <a href="https://www.instagram.com/jkt48.trisha/" target="_blank">
-          <img src="sosmed1.png" alt="Instagram">
-        </a>
-        <a href="https://www.threads.net/@jkt48.trisha" target="_blank">
-          <img src="sosmed2.png" alt="Threads">
-        </a>
-        <a href="https://x.com/JTrisha_JKT48" target="_blank">
-          <img src="sosmed3.png" alt="Twitter">
-        </a>
-        <a href="https://www.tiktok.com/@jkt48.trisha" target="_blank">
-          <img src="sosmed4.png" alt="TikTok">
-        </a>
-        <a href="https://www.idn.app/jkt48_trisha" target="_blank">
-          <img src="sosmed5.png" alt="IDN App">
-        </a>
-        <a href="https://www.showroom-live.com/r/JKT48_Trisha" target="_blank">
-          <img src="sosmed6.png" alt="Showroom">
-        </a>
+          <!-- Sosial media icons (dipisah & ditengah) -->
+          <div class="social-icons">
+            <a href="https://www.instagram.com/jkt48.trisha/" target="_blank">
+              <img src="images/sosmed1.png" alt="Instagram">
+            </a>
+            <a href="https://www.threads.net/@jkt48.trisha" target="_blank">
+              <img src="images/sosmed2.png" alt="Threads">
+            </a>
+            <a href="https://x.com/JTrisha_JKT48" target="_blank">
+              <img src="images/sosmed3.png" alt="Twitter">
+            </a>
+            <a href="https://www.tiktok.com/@jkt48.trisha" target="_blank">
+              <img src="images/sosmed4.png" alt="TikTok">
+            </a>
+            <a href="https://www.idn.app/jkt48_trisha" target="_blank">
+              <img src="images/sosmed5.png" alt="IDN App">
+            </a>
+            <a href="https://www.showroom-live.com/r/JKT48_Trisha" target="_blank">
+              <img src="images/sosmed6.png" alt="Showroom">
+            </a>
+          </div>
+        </div>
+
+        <div class="about-image">
+          <img src="images/sectionabout1.webp" alt="Trisha jual balon">
+          <div class="about-cta">
+            <h2>Kakak mau balon dari aku?</h2>
+            <a href="balon.html" class="cta-button">MAUUU!!!</a>
+          </div>
+        </div>
+
       </div>
-    </div>
+    </section>
 
-    <div class="about-image">
-      <img src="sectionabout1.webp" alt="Trisha jual balon">
-      <div class="about-cta">
-        <h2>Kakak mau balon dari aku?</h2>
-        <a href="balon.html" class="cta-button">MAUUU!!!</a>
+    <section class="funfact-scroll">
+      <div class="scroll-wrapper">
+        <div class="scroll-track" id="funfactTrack">
+
+          <span class="chip">🎨 Trisha suka warna hitam, biru, coklat, dan hijau.</span>
+          <span class="chip">🎐 Pencinta film Ghibli.</span>
+          <span class="chip">🍣 Suka sashimi.</span>
+          <span class="chip">🎧 K-Pop favorit: Enhypen, Treasure, BND, ZB1.</span>
+          <span class="chip">🎼 Genre favorit: RnB & klasik.</span>
+          <span class="chip">👻 Suka film zombie, monster, dan horor.</span>
+          <span class="chip">🎾 Hobi: tenis & berenang.</span>
+          <span class="chip">🐱 Bias Enha: Jungwon, Jake, Jay.</span>
+          <span class="chip">🧢 Bias BND: Leehan & Taesan.</span>
+          <span class="chip">🍫 Ice cream favorit: dark chocolate.</span>
+          <span class="chip">🔮 Suka Jujutsu Kaisen & Megumi.</span>
+          <span class="chip">🧠 MBTI: INTJ.</span>
+          <span class="chip">🤝 Love language: Acts of Service.</span>
+          <span class="chip">🍍 Kue favorit: nastar.</span>
+          <span class="chip">🍜 Tim bubur tidak diaduk.</span>
+          <span class="chip">👶 Anak bungsu.</span>
+          <span class="chip">🎒 Wajib bawa: topi, masker, parfum.</span>
+          <span class="chip">👕 Ukuran baju: S/M.</span>
+          <span class="chip">🤸‍♀️ Bakat unik: tangan bisa muter 360°.</span>
+          <span class="chip">🔴 Fans Manchester United.</span>
+
+          <!-- duplicate for seamless loop -->
+          <span class="chip">🎨 Trisha suka warna hitam, biru, coklat, dan hijau.</span>
+          <span class="chip">🎐 Pencinta film Ghibli.</span>
+          <span class="chip">🍣 Suka sashimi.</span>
+          <span class="chip">🎧 K-Pop favorit: Enhypen, Treasure, BND, ZB1.</span>
+          <span class="chip">🎼 Genre favorit: RnB & klasik.</span>
+          <span class="chip">👻 Suka film zombie, monster, dan horor.</span>
+          <span class="chip">🎾 Hobi: tenis & berenang.</span>
+          <span class="chip">🐱 Bias Enha: Jungwon, Jake, Jay.</span>
+          <span class="chip">🧢 Bias BND: Leehan & Taesan.</span>
+          <span class="chip">🍫 Ice cream favorit: dark chocolate.</span>
+          <span class="chip">🔮 Suka Jujutsu Kaisen & Megumi.</span>
+          <span class="chip">🧠 MBTI: INTJ.</span>
+          <span class="chip">🤝 Love language: Acts of Service.</span>
+          <span class="chip">🍍 Kue favorit: nastar.</span>
+          <span class="chip">🍜 Tim bubur tidak diaduk.</span>
+          <span class="chip">👶 Anak bungsu.</span>
+          <span class="chip">🎒 Wajib bawa: topi, masker, parfum.</span>
+          <span class="chip">👕 Ukuran baju: S/M.</span>
+          <span class="chip">🤸‍♀️ Bakat unik: tangan bisa muter 360°.</span>
+          <span class="chip">🔴 Fans Manchester United.</span>
+
+        </div>
       </div>
-    </div>
+    </section>
 
-  </div>
-</section>
+    <section class="member-journey">
+      <div class="journey-wrapper">
 
-<section class="funfact-scroll">
-  <div class="scroll-wrapper">
-    <div class="scroll-track" id="funfactTrack">
+        <!-- CARD 1 -->
+        <div class="journey-card">
+          <div class="frame cute-frame">
+            <img src="images/kabesha1.jpg" alt="Trisha 2023">
+          </div>
 
-      <span class="chip">🎨 Trisha suka warna hitam, biru, coklat, dan hijau.</span>
-      <span class="chip">🎐 Pencinta film Ghibli.</span>
-      <span class="chip">🍣 Suka sashimi.</span>
-      <span class="chip">🎧 K-Pop favorit: Enhypen, Treasure, BND, ZB1.</span>
-      <span class="chip">🎼 Genre favorit: RnB & klasik.</span>
-      <span class="chip">👻 Suka film zombie, monster, dan horor.</span>
-      <span class="chip">🎾 Hobi: tenis & berenang.</span>
-      <span class="chip">🐱 Bias Enha: Jungwon, Jake, Jay.</span>
-      <span class="chip">🧢 Bias BND: Leehan & Taesan.</span>
-      <span class="chip">🍫 Ice cream favorit: dark chocolate.</span>
-      <span class="chip">🔮 Suka Jujutsu Kaisen & Megumi.</span>
-      <span class="chip">🧠 MBTI: INTJ.</span>
-      <span class="chip">🤝 Love language: Acts of Service.</span>
-      <span class="chip">🍍 Kue favorit: nastar.</span>
-      <span class="chip">🍜 Tim bubur tidak diaduk.</span>
-      <span class="chip">👶 Anak bungsu.</span>
-      <span class="chip">🎒 Wajib bawa: topi, masker, parfum.</span>
-      <span class="chip">👕 Ukuran baju: S/M.</span>
-      <span class="chip">🤸‍♀️ Bakat unik: tangan bisa muter 360°.</span>
-      <span class="chip">🔴 Fans Manchester United.</span>
+          <div class="caption">
+            <span class="year">2023</span>
+            <h4>The Beginning</h4>
+            <p>
+              First Kabesha moment,<br>
+              when Trisha started her journey<br>
+              as a trainee.
+            </p>
+          </div>
+        </div>
 
-      <!-- duplicate for seamless loop -->
-      <span class="chip">🎨 Trisha suka warna hitam, biru, coklat, dan hijau.</span>
-      <span class="chip">🎐 Pencinta film Ghibli.</span>
-      <span class="chip">🍣 Suka sashimi.</span>
-      <span class="chip">🎧 K-Pop favorit: Enhypen, Treasure, BND, ZB1.</span>
-      <span class="chip">🎼 Genre favorit: RnB & klasik.</span>
-      <span class="chip">👻 Suka film zombie, monster, dan horor.</span>
-      <span class="chip">🎾 Hobi: tenis & berenang.</span>
-      <span class="chip">🐱 Bias Enha: Jungwon, Jake, Jay.</span>
-      <span class="chip">🧢 Bias BND: Leehan & Taesan.</span>
-      <span class="chip">🍫 Ice cream favorit: dark chocolate.</span>
-      <span class="chip">🔮 Suka Jujutsu Kaisen & Megumi.</span>
-      <span class="chip">🧠 MBTI: INTJ.</span>
-      <span class="chip">🤝 Love language: Acts of Service.</span>
-      <span class="chip">🍍 Kue favorit: nastar.</span>
-      <span class="chip">🍜 Tim bubur tidak diaduk.</span>
-      <span class="chip">👶 Anak bungsu.</span>
-      <span class="chip">🎒 Wajib bawa: topi, masker, parfum.</span>
-      <span class="chip">👕 Ukuran baju: S/M.</span>
-      <span class="chip">🤸‍♀️ Bakat unik: tangan bisa muter 360°.</span>
-      <span class="chip">🔴 Fans Manchester United.</span>
+        <!-- CARD 2 -->
+        <div class="journey-card">
+          <div class="frame cute-frame">
+            <img src="images/kabesha2.jpg" alt="Trisha 2026">
+          </div>
 
-    </div>
-  </div>
-</section>
+          <div class="caption">
+            <span class="year">2026</span>
+            <h4>The Growth</h4>
+            <p>
+              A brighter smile,<br>
+              stronger presence,<br>
+              Trisha as a regular member.
+            </p>
+          </div>
+        </div>
 
-<section class="member-journey">
-  <div class="journey-wrapper">
+        <!-- CARD 3 -->
+        <div class="journey-card">
+          <div class="frame cute-frame">
+            <img src="images/kabesha3.jpg" alt="Trisha 2027">
+          </div>
 
-    <!-- CARD 1 -->
-    <div class="journey-card">
-  <div class="frame cute-frame">
-        <img src="kabesha1.jpg" alt="Trisha 2023">
+          <div class="caption">
+            <span class="year">2026</span>
+            <h4>Team Love</h4>
+            <p>
+              Keep shining,<br>
+              keep growing,<br>
+              Trisha’s journey continues 💖
+            </p>
+          </div>
+        </div>
+
       </div>
-
-      <div class="caption">
-        <span class="year">2023</span>
-        <h4>The Beginning</h4>
-        <p>
-          First Kabesha moment,<br>
-          when Trisha started her journey<br>
-          as a trainee.
-        </p>
-      </div>
-    </div>
-
-    <!-- CARD 2 -->
-    <div class="journey-card">
-  <div class="frame cute-frame">
-        <img src="kabesha2.jpg" alt="Trisha 2026">
-      </div>
-
-      <div class="caption">
-        <span class="year">2026</span>
-        <h4>The Growth</h4>
-        <p>
-          A brighter smile,<br>
-          stronger presence,<br>
-          Trisha as a regular member.
-        </p>
-      </div>
-    </div>
-
-<!-- CARD 3 -->
-<div class="journey-card">
-  <div class="frame cute-frame">
-    <img src="kabesha3.jpg" alt="Trisha 2027">
-  </div>
-
-  <div class="caption">
-    <span class="year">2026</span>
-    <h4>Team Love</h4>
-    <p>
-      Keep shining,<br>
-      keep growing,<br>
-      Trisha’s journey continues 💖
-    </p>
-  </div>
-</div>
-
-  </div>
-</section>
+    </section>
 
     <!-- 🎥 VIDEO SECTION -->
     <section class="video-section">
-      <iframe 
-        src="https://www.youtube.com/embed/osOtCl1QfZw" 
-        title="YouTube video player" 
-        allowfullscreen>
-      </iframe>
+      <iframe src="https://www.youtube.com/embed/osOtCl1QfZw"
+        title="YouTube video player"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
     </section>
 
-<section class="trisha-activities">
-  <div class="container">
-    <h2><span>Trisha</span> Activities</h2>
-    <p class="desc">Pilih salah satu aktivitas di bawah ini:</p>
+    <section class="trisha-activities">
+      <div class="container">
+        <h2><span>Trisha</span> Activities</h2>
+        <p class="desc">Pilih salah satu aktivitas di bawah ini:</p>
 
-    <!-- 🌈 GANTI BAGIAN INI -->
-    <div class="activity-grid">
-      <div class="activity-buttons">
-        <button class="activity-btn rekapshow active" data-target="rekap">
-          <span class="emoji">📊</span>
-          <span class="label">Rekap Show</span>
-        </button>
-        <button class="activity-btn timeline" data-target="timeline">
-          <span class="emoji">🕒</span>
-          <span class="label">Timeline</span>
-        </button>
-        <button class="activity-btn hashtag" data-target="hashtag">
-          <span class="emoji">#️⃣</span>
-          <span class="label">Hashtag</span>
-        </button>
-      </div>
-    </div>
-    <!-- 🌈 SAMPAI SINI -->
-
-    <div class="activity-content">
-      <!-- 📊 REKAP SHOW -->
-      <div id="rekap" class="content-section active">
-        <section class="flipcard-section">
-<h2>Rekap Show Trisha</h2>
-<p class="rekap-sub">Flip kartu untuk melihat detail ✨</p>
-          <div class="rekap-wrapper">
-            
-            <!-- BAGIAN KIRI -->
-            <div class="rekap-info">
-              <div class="info-item">
-                <img src="icon-show.png" alt="Show Icon">
-                <span><span class="count" data-target="110">0</span> Show</span>
-              </div>
-
-              <div class="info-item">
-                <img src="icon-setlist.png" alt="Setlist Icon">
-                <span><span class="count" data-target="6">0</span> Setlist</span>
-              </div>
-
-              <div class="info-item">
-                <img src="icon-unit.png" alt="Unit Icon">
-                <span><span class="count" data-target="13">0</span> Unit Songs</span>
-              </div>
-            </div>
-
-            <!-- BAGIAN KANAN (flip cards tetap seperti semula) -->
-            <div class="flipcard-container">
-              <div class="flip-card">
-                <div class="flip-card-inner">
-                  <div class="flip-card-front">
-                    <img src="pajama.png" alt="55 kali Pajama Drive">
-                    <div class="caption">55 kali<br>Pajama Drive</div>
-                  </div>
-                  <div class="flip-card-back">
-                    <div class="back-title">Pajama Drive</div>
-                    <strong>Shonichi:</strong> 30 Mei 2024<br>
-                    <strong>Global Center:</strong> 3 Mei 2025<br>
-                    <strong>Unit Song:</strong> Tenshi no Shippo<br><br>
-                    <strong>Show:</strong> 55 kali<br><br>
-                  </div>
-                </div>
-              </div>
-
-              <div class="flip-card">
-                <div class="flip-card-inner">
-                  <div class="flip-card-front">
-                    <img src="aitakatta.png" alt="39 kali Aitakatta">
-                    <div class="caption">39 kali<br>Aitakatta</div>
-                  </div>
-                  <div class="flip-card-back">
-                    <div class="back-title">Aitakatta</div>
-                    <strong>Shonichi:</strong> 16 Februari 2024<br>
-                    <strong>Global Center:</strong> 10 Mei 2025<br>
-                    <strong>Unit Songs:</strong> Koi No Plan, Revolusi Rio, Senaka Kara Dakishimete, Nageki no Figure, dan Nagisa no Cherry<br><br>
-                    <strong>Show:</strong> 39 kali<br><br>
-                  </div>
-                </div>
-              </div>
-
-              <div class="flip-card">
-                <div class="flip-card-inner">
-                  <div class="flip-card-front">
-                    <img src="ramune.png" alt="6 kali Cara Meminum Ramune">
-                    <div class="caption">6 kali<br>Cara Meminum Ramune</div>
-                  </div>
-                  <div class="flip-card-back">
-                    <div class="back-title">Cara Meminum Ramune</div>
-                    <strong>Shonichi:</strong> 17 Juli 2025<br>
-                    <strong>Unit Song:</strong> Finland Miracle, Cross, Dachou<br><br>
-                    <strong>Show:</strong> 6 kali<br><br>
-                  </div>
-                </div>
-              </div>
-
-              <div class="flip-card">
-                <div class="flip-card-inner">
-                  <div class="flip-card-front">
-                    <img src="twt.png" alt="1 kali Sambil Menggandeng Erat Tanganku">
-                    <div class="caption">1 kali<br>Sambil Menggandeng Erat Tanganku</div>
-                  </div>
-                  <div class="flip-card-back">
-                    <div class="back-title">Sambil Menggandeng Erat Tanganku</div>
-                    <strong>Shonichi:</strong> 24 Januari 2026<br>
-                    <strong>Unit Song:</strong> Wimbledon e Tsureteitte dan Choco no Yukue<br><br>
-                    <strong>Show:</strong> 1 kali<br><br>
-                  </div>
-                </div>
-              </div>
-
-              <div class="flip-card">
-                <div class="flip-card-inner">
-                  <div class="flip-card-front">
-                    <img src="kkg.png" alt="3 kali Kira kira girls">
-                    <div class="caption">3 kali<br>Kira kira girls</div>
-                  </div>
-                  <div class="flip-card-back">
-                    <div class="back-title">Kira kira girls</div>
-                    <strong>Shonichi:</strong> 21 November 2025<br>
-                    <strong>Unit Songs:</strong> Gomen Ne, Jewel<br><br>
-                    <strong>Show:</strong> 3 kali<br><br>
-                  </div>
-                </div>
-              </div>
-
-              <div class="flip-card">
-                <div class="flip-card-inner">
-                  <div class="flip-card-front">
-                    <img src="teamlove.png" alt="1 love">
-                    <div class="caption">1 kali<br>Itadaki Love</div>
-                  </div>
-                  <div class="flip-card-back">
-                    <div class="back-title">Itadaki Love</div>
-                    <strong>Shonichi:</strong> 25 April 2026<br>
-                    <strong>Unit Song:</strong> Hatsukoi Dorobou<br><br>
-                    <strong>Show:</strong> 1 kali<br><br>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <!-- 🌈 GANTI BAGIAN INI -->
+        <div class="activity-grid">
+          <div class="activity-buttons">
+            <button class="activity-btn rekapshow active" data-target="rekap">
+              <span class="emoji">📊</span>
+              <span class="label">Rekap Show</span>
+            </button>
+            <button class="activity-btn timeline" data-target="timeline">
+              <span class="emoji">🕒</span>
+              <span class="label">Timeline</span>
+            </button>
+            <button class="activity-btn hashtag" data-target="hashtag">
+              <span class="emoji">#️⃣</span>
+              <span class="label">Hashtag</span>
+            </button>
           </div>
-        </section>
-      </div>
+        </div>
+        <!-- 🌈 SAMPAI SINI -->
 
- <!-- 🕒 TIMELINE -->
-<div id="timeline" class="content-section">
-  <section class="timeline-trisha">
-    <h2>Timeline Trisha</h2>
+        <div class="activity-content">
+          <!-- 📊 REKAP SHOW -->
+          <div id="rekap" class="content-section active">
+            <section class="flipcard-section">
+              <h2>Rekap Show Trisha</h2>
+              <p class="rekap-sub">Flip kartu untuk melihat detail ✨</p>
+              <div class="rekap-wrapper">
 
-    <!-- 🎡 BAGIAN ATAS: SPIN WHEEL + INFO -->
-    <div class="timeline-wrapper">
-      <div class="wheel-wrapper">
-        <div class="arrow"></div>
-        <canvas id="wheelCanvas" width="500" height="500"></canvas>
-        <div class="wheel-center"></div>
-      </div>
+                <!-- BAGIAN KIRI -->
+                <div class="rekap-info">
+                  <div class="info-item">
+                    <img src="images/icon-show.png" alt="Show Icon">
+                    <span><span class="count" data-target="110">0</span> Show</span>
+                  </div>
 
-      <div class="event-info">
-        <h3 id="event-title">Debut Trainee</h3>
-        <p id="event-desc">
-          Trisha tampil pertama kali sebagai trainee generasi 12 di JKT48 Academy! 💫
-        </p>
-        <img 
-          id="event-img" 
-          src="debut.jpg" 
-          alt="Event Image" 
-          style="width: 100%; border-radius: 12px; margin-top: 12px;"
-        >
-      </div>
-    </div>
+                  <div class="info-item">
+                    <img src="images/icon-setlist.png" alt="Setlist Icon">
+                    <span><span class="count" data-target="6">0</span> Setlist</span>
+                  </div>
 
-    <!-- 📜 BAGIAN BAWAH: TIMELINE HORIZONTAL -->
-    <div class="timeline-horizontal">
-      <div class="timeline-scroll">
-        <div class="timeline-event"><img src="tlgen12.jpg" alt=""><p>Gen12 Announcement</p></div>
-        <div class="timeline-event"><img src="tlanniv12.jpg" alt=""><p>Concert Anniv 12th</p></div>
-        <div class="timeline-event"><img src="tlshonichiteater.jpg" alt=""><p>Shonichi Theater</p></div>
-        <div class="timeline-event"><img src="tlshonichioffair.jpg" alt=""><p>Shonichi Off Air</p></div>
-        <div class="timeline-event"><img src="tlfirstmng.jpg" alt=""><p>First MNG</p></div>
-        <div class="timeline-event"><img src="tlshonichipajama.jpg" alt=""><p>Shonichi Pajama</p></div>
-        <div class="timeline-event"><img src="tlfirstmv.jpg" alt=""><p>First MV</p></div>
-        <div class="timeline-event"><img src="tlsecondmng.jpg" alt=""><p>Second MNG</p></div>
-        <div class="timeline-event"><img src="tlfirstofc.jpg" alt=""><p>First OFC Event</p></div>
-        <div class="timeline-event"><img src="tlsecondofc.jpg" alt=""><p>Second OFC Event</p></div>
-        <div class="timeline-event"><img src="tlthirdmng.jpg" alt=""><p>Third MNG</p></div>
-        <div class="timeline-event"><img src="tlsecondbd.jpg" alt=""><p>Second Birthday</p></div>
-        <div class="timeline-event"><img src="tlcenterpajama.jpg" alt=""><p>Center Pajama</p></div>
-        <div class="timeline-event"><img src="tlcenteraitakatta.jpg" alt=""><p>Center Aitakatta</p></div>
-        <div class="timeline-event"><img src="tlshonichiramune.jpg" alt=""><p>Shonichi Ramune</p></div>
-        <div class="timeline-event"><img src="tlthirdofc.jpg" alt=""><p>Third OFC Event</p></div>
-        <div class="timeline-event"><img src="tlannouninti.jpg" alt=""><p>Trisha Naik Inti</p></div>
-        <div class="timeline-event"><img src="tlshonichikkg.jpg" alt=""><p>Shonichi Kira kira girl</p></div>
-      </div>
-    </div>
-  </section>
-</div>
+                  <div class="info-item">
+                    <img src="images/icon-unit.png" alt="Unit Icon">
+                    <span><span class="count" data-target="13">0</span> Unit Songs</span>
+                  </div>
+                </div>
 
-      <!-- #️⃣ HASHTAG -->
-      <div id="hashtag" class="content-section">
-<section class="trisha-hashtag">
-  <h2><span>Trisha</span> Hashtag</h2>
-  <p class="desc">Kumpulan tagar untuk momen-momen seru bersama Trisha!</p>
+                <!-- BAGIAN KANAN (flip cards tetap seperti semula) -->
+                <div class="flipcard-container">
+                  <div class="flip-card">
+                    <div class="flip-card-inner">
+                      <div class="flip-card-front">
+                        <img src="images/pajama.png" alt="55 kali Pajama Drive">
+                        <div class="caption">55 kali<br>Pajama Drive</div>
+                      </div>
+                      <div class="flip-card-back">
+                        <div class="back-title">Pajama Drive</div>
+                        <strong>Shonichi:</strong> 30 Mei 2024<br>
+                        <strong>Global Center:</strong> 3 Mei 2025<br>
+                        <strong>Unit Song:</strong> Tenshi no Shippo<br><br>
+                        <strong>Show:</strong> 55 kali<br><br>
+                      </div>
+                    </div>
+                  </div>
 
-  <div class="hashtag-grid">
-    <div class="hashtag-card">
-      <span>#TrishAfternoon</span>
-      <div class="desc-box">
-        <p>Hashtag yang digunakan setiap sore hari untuk berbagi kehangatan bersama Trisha.</p>
-        <a href="https://x.com/search?q=%23TrishAfternoon&src=typed_query&f=top" target="_blank">Selengkapnya</a>
-      </div>
-    </div>
+                  <div class="flip-card">
+                    <div class="flip-card-inner">
+                      <div class="flip-card-front">
+                        <img src="images/aitakatta.png" alt="39 kali Aitakatta">
+                        <div class="caption">39 kali<br>Aitakatta</div>
+                      </div>
+                      <div class="flip-card-back">
+                        <div class="back-title">Aitakatta</div>
+                        <strong>Shonichi:</strong> 16 Februari 2024<br>
+                        <strong>Global Center:</strong> 10 Mei 2025<br>
+                        <strong>Unit Songs:</strong> Koi No Plan, Revolusi Rio, Senaka Kara Dakishimete, Nageki no
+                        Figure, dan Nagisa no Cherry<br><br>
+                        <strong>Show:</strong> 39 kali<br><br>
+                      </div>
+                    </div>
+                  </div>
 
-    <div class="hashtag-card">
-      <span>#TrishArt</span>
-      <div class="desc-box">
-        <p>Digunakan untuk mengumpulkan berbagai karya dan kreativitas dari Trisha.</p>
-        <a href="https://x.com/search?q=%23TrishArt&src=typed_query&f=top" target="_blank">Selengkapnya</a>
-      </div>
-    </div>
+                  <div class="flip-card">
+                    <div class="flip-card-inner">
+                      <div class="flip-card-front">
+                        <img src="images/ramune.png" alt="6 kali Cara Meminum Ramune">
+                        <div class="caption">6 kali<br>Cara Meminum Ramune</div>
+                      </div>
+                      <div class="flip-card-back">
+                        <div class="back-title">Cara Meminum Ramune</div>
+                        <strong>Shonichi:</strong> 17 Juli 2025<br>
+                        <strong>Unit Song:</strong> Finland Miracle, Cross, Dachou<br><br>
+                        <strong>Show:</strong> 6 kali<br><br>
+                      </div>
+                    </div>
+                  </div>
 
-    <div class="hashtag-card">
-      <span>#Trishartuday</span>
-      <div class="desc-box">
-        <p>Dipakai setiap hari Sabtu untuk posting keseruan weekend bersama Trisha!</p>
-        <a href="https://x.com/search?q=%23Trishaturday&src=typed_query&f=top" target="_blank">Selengkapnya</a>
-      </div>
-    </div>
+                  <div class="flip-card">
+                    <div class="flip-card-inner">
+                      <div class="flip-card-front">
+                        <img src="images/twt.png" alt="1 kali Sambil Menggandeng Erat Tanganku">
+                        <div class="caption">1 kali<br>Sambil Menggandeng Erat Tanganku</div>
+                      </div>
+                      <div class="flip-card-back">
+                        <div class="back-title">Sambil Menggandeng Erat Tanganku</div>
+                        <strong>Shonichi:</strong> 24 Januari 2026<br>
+                        <strong>Unit Song:</strong> Wimbledon e Tsureteitte dan Choco no Yukue<br><br>
+                        <strong>Show:</strong> 1 kali<br><br>
+                      </div>
+                    </div>
+                  </div>
 
-    <div class="hashtag-card">
-      <span>#WannaSeeTrisha</span>
-      <div class="desc-box">
-        <p>Untuk momen video call bareng Trisha — Wanna See Trisha!</p>
-        <a href="https://x.com/search?q=%23WannaSeeTrisha&src=typed_query&f=top" target="_blank">Selengkapnya</a>
-      </div>
-    </div>
+                  <div class="flip-card">
+                    <div class="flip-card-inner">
+                      <div class="flip-card-front">
+                        <img src="images/kkg.png" alt="3 kali Kira kira girls">
+                        <div class="caption">3 kali<br>Kira kira girls</div>
+                      </div>
+                      <div class="flip-card-back">
+                        <div class="back-title">Kira kira girls</div>
+                        <strong>Shonichi:</strong> 21 November 2025<br>
+                        <strong>Unit Songs:</strong> Gomen Ne, Jewel<br><br>
+                        <strong>Show:</strong> 3 kali<br><br>
+                      </div>
+                    </div>
+                  </div>
 
-    <div class="hashtag-card">
-      <span>#Trishaur</span>
-      <div class="desc-box">
-        <p>Untuk berbagi momen sahur bersama Trisha di bulan Ramadhan.</p>
-        <a href="https://x.com/search?q=%23Trishaur&src=typed_query&f=top" target="_blank">Selengkapnya</a>
-      </div>
-    </div>
+                  <div class="flip-card">
+                    <div class="flip-card-inner">
+                      <div class="flip-card-front">
+                        <img src="images/teamlove.png" alt="1 love">
+                        <div class="caption">1 kali<br>Itadaki Love</div>
+                      </div>
+                      <div class="flip-card-back">
+                        <div class="back-title">Itadaki Love</div>
+                        <strong>Shonichi:</strong> 25 April 2026<br>
+                        <strong>Unit Song:</strong> Hatsukoi Dorobou<br><br>
+                        <strong>Show:</strong> 1 kali<br><br>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
 
-    <div class="hashtag-card">
-      <span>#Trishelca</span>
-      <div class="desc-box">
-        <p>Tempat Trisha membagikan foto-foto selfienya yang menggemaskan!</p>
-        <a href="https://x.com/search?q=%23Trishelca&src=typed_query&f=top" target="_blank">Selengkapnya</a>
-      </div>
-    </div>
+          <!-- 🕒 TIMELINE -->
+          <div id="timeline" class="content-section">
+            <section class="timeline-trisha">
+              <h2>Timeline Trisha</h2>
 
-    <div class="hashtag-card">
-      <span>#CallTrisha</span>
-      <div class="desc-box">
-        <p>Untuk momen video call bareng Trisha — Call Trisha!</p>
-        <a href="https://x.com/search?q=%23CallTrisha&src=typed_query&f=top" target="_blank">Selengkapnya</a>
-      </div>
-    </div>
+              <!-- 🎡 BAGIAN ATAS: SPIN WHEEL + INFO -->
+              <div class="timeline-wrapper">
+                <div class="wheel-wrapper">
+                  <div class="arrow"></div>
+                  <canvas id="wheelCanvas" width="500" height="500"></canvas>
+                  <div class="wheel-center"></div>
+                </div>
 
-    <div class="hashtag-card">
-      <span>#RuangBermain</span>
-      <div class="desc-box">
-        <p>Untuk memberikan semangat dan dukungan kepada Trisha, seperti ruang bermain bersama!</p>
-        <a href="https://x.com/search?q=%23RuangBermain&src=typed_query&f=top" target="_blank">Selengkapnya</a>
-      </div>
-    </div>
+                <div class="event-info">
+                  <h3 id="event-title">Debut Trainee</h3>
+                  <p id="event-desc">
+                    Trisha tampil pertama kali sebagai trainee generasi 12 di JKT48 Academy! 💫
+                  </p>
+                  <img id="event-img" src="images/tlgen12.jpg" alt="Event Image"
+                    style="width: 100%; border-radius: 12px; margin-top: 12px;">
+                </div>
+              </div>
 
-    <div class="hashtag-card">
-      <span>#Inshastory</span>
-      <div class="desc-box">
-        <p>Untuk membalas atau membagikan pesan spesial dari Trisha pada private message!</p>
-        <a href="https://x.com/search?q=%23Inshastory&src=typed_query&f=top" target="_blank">Selengkapnya</a>
-      </div>
-    </div>
-  </div>
-</section>
-      </div>
-</section>
+              <!-- 📜 BAGIAN BAWAH: TIMELINE HORIZONTAL -->
+              <div class="timeline-horizontal">
+                <div class="timeline-scroll">
+                  <div class="timeline-event"><img src="images/tlgen12.jpg" alt="">
+                    <p>Gen12 Announcement</p>
+                  </div>
+                  <div class="timeline-event"><img src="images/tlanniv12.jpg" alt="">
+                    <p>Concert Anniv 12th</p>
+                  </div>
+                  <div class="timeline-event"><img src="images/tlshonichiteater.jpg" alt="">
+                    <p>Shonichi Theater</p>
+                  </div>
+                  <div class="timeline-event"><img src="images/tlshonichioffair.jpg" alt="">
+                    <p>Shonichi Off Air</p>
+                  </div>
+                  <div class="timeline-event"><img src="images/tlfirstmng.jpg" alt="">
+                    <p>First MNG</p>
+                  </div>
+                  <div class="timeline-event"><img src="images/tlshonichipajama.jpg" alt="">
+                    <p>Shonichi Pajama</p>
+                  </div>
+                  <div class="timeline-event"><img src="images/tlfirstmv.jpg" alt="">
+                    <p>First MV</p>
+                  </div>
+                  <div class="timeline-event"><img src="images/tlsecondmng.jpg" alt="">
+                    <p>Second MNG</p>
+                  </div>
+                  <div class="timeline-event"><img src="images/tlfirstofc.jpg" alt="">
+                    <p>First OFC Event</p>
+                  </div>
+                  <div class="timeline-event"><img src="images/tlsecondofc.jpg" alt="">
+                    <p>Second OFC Event</p>
+                  </div>
+                  <div class="timeline-event"><img src="images/tlthirdmng.jpg" alt="">
+                    <p>Third MNG</p>
+                  </div>
+                  <div class="timeline-event"><img src="images/tlsecondbd.jpg" alt="">
+                    <p>Second Birthday</p>
+                  </div>
+                  <div class="timeline-event"><img src="images/tlcenterpajama.jpg" alt="">
+                    <p>Center Pajama</p>
+                  </div>
+                  <div class="timeline-event"><img src="images/tlcenteraitakatta.jpg" alt="">
+                    <p>Center Aitakatta</p>
+                  </div>
+                  <div class="timeline-event"><img src="images/tlshonichiramune.jpg" alt="">
+                    <p>Shonichi Ramune</p>
+                  </div>
+                  <div class="timeline-event"><img src="images/tlthirdofc.jpg" alt="">
+                    <p>Third OFC Event</p>
+                  </div>
+                  <div class="timeline-event"><img src="images/tlannouninti.jpg" alt="">
+                    <p>Trisha Naik Inti</p>
+                  </div>
+                  <div class="timeline-event"><img src="images/tlshonichikkg.jpg" alt="">
+                    <p>Shonichi Kira kira girl</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- #️⃣ HASHTAG -->
+          <div id="hashtag" class="content-section">
+            <section class="trisha-hashtag">
+              <h2><span>Trisha</span> Hashtag</h2>
+              <p class="desc">Kumpulan tagar untuk momen-momen seru bersama Trisha!</p>
+
+              <div class="hashtag-grid">
+                <div class="hashtag-card">
+                  <span>#TrishAfternoon</span>
+                  <div class="desc-box">
+                    <p>Hashtag yang digunakan setiap sore hari untuk berbagi kehangatan bersama Trisha.</p>
+                    <a href="https://x.com/search?q=%23TrishAfternoon&src=typed_query&f=top"
+                      target="_blank">Selengkapnya</a>
+                  </div>
+                </div>
+
+                <div class="hashtag-card">
+                  <span>#TrishArt</span>
+                  <div class="desc-box">
+                    <p>Digunakan untuk mengumpulkan berbagai karya dan kreativitas dari Trisha.</p>
+                    <a href="https://x.com/search?q=%23TrishArt&src=typed_query&f=top" target="_blank">Selengkapnya</a>
+                  </div>
+                </div>
+
+                <div class="hashtag-card">
+                  <span>#Trishartuday</span>
+                  <div class="desc-box">
+                    <p>Dipakai setiap hari Sabtu untuk posting keseruan weekend bersama Trisha!</p>
+                    <a href="https://x.com/search?q=%23Trishaturday&src=typed_query&f=top"
+                      target="_blank">Selengkapnya</a>
+                  </div>
+                </div>
+
+                <div class="hashtag-card">
+                  <span>#WannaSeeTrisha</span>
+                  <div class="desc-box">
+                    <p>Untuk momen video call bareng Trisha — Wanna See Trisha!</p>
+                    <a href="https://x.com/search?q=%23WannaSeeTrisha&src=typed_query&f=top"
+                      target="_blank">Selengkapnya</a>
+                  </div>
+                </div>
+
+                <div class="hashtag-card">
+                  <span>#Trishaur</span>
+                  <div class="desc-box">
+                    <p>Untuk berbagi momen sahur bersama Trisha di bulan Ramadhan.</p>
+                    <a href="https://x.com/search?q=%23Trishaur&src=typed_query&f=top" target="_blank">Selengkapnya</a>
+                  </div>
+                </div>
+
+                <div class="hashtag-card">
+                  <span>#Trishelca</span>
+                  <div class="desc-box">
+                    <p>Tempat Trisha membagikan foto-foto selfienya yang menggemaskan!</p>
+                    <a href="https://x.com/search?q=%23Trishelca&src=typed_query&f=top" target="_blank">Selengkapnya</a>
+                  </div>
+                </div>
+
+                <div class="hashtag-card">
+                  <span>#CallTrisha</span>
+                  <div class="desc-box">
+                    <p>Untuk momen video call bareng Trisha — Call Trisha!</p>
+                    <a href="https://x.com/search?q=%23CallTrisha&src=typed_query&f=top"
+                      target="_blank">Selengkapnya</a>
+                  </div>
+                </div>
+
+                <div class="hashtag-card">
+                  <span>#RuangBermain</span>
+                  <div class="desc-box">
+                    <p>Untuk memberikan semangat dan dukungan kepada Trisha, seperti ruang bermain bersama!</p>
+                    <a href="https://x.com/search?q=%23RuangBermain&src=typed_query&f=top"
+                      target="_blank">Selengkapnya</a>
+                  </div>
+                </div>
+
+                <div class="hashtag-card">
+                  <span>#Inshastory</span>
+                  <div class="desc-box">
+                    <p>Untuk membalas atau membagikan pesan spesial dari Trisha pada private message!</p>
+                    <a href="https://x.com/search?q=%23Inshastory&src=typed_query&f=top"
+                      target="_blank">Selengkapnya</a>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+    </section>
 
   </main>
 
@@ -2022,7 +2258,8 @@ header.floating {
         <h3>Sosial Media Trisha</h3>
         <ul>
           <li><a href="https://www.instagram.com/jkt48.trisha/" target="_blank">Instagram</a></li>
-          <li><a href="https://www.threads.com/@jkt48.trisha?xmt=AQF0-sEtwtdm2hYKSQltbYMsN6rjfFrYxUrnCwj_ybbCsJc" target="_blank">Threads</a></li>
+          <li><a href="https://www.threads.com/@jkt48.trisha?xmt=AQF0-sEtwtdm2hYKSQltbYMsN6rjfFrYxUrnCwj_ybbCsJc"
+              target="_blank">Threads</a></li>
           <li><a href="https://x.com/JTrisha_JKT48" target="_blank">X / Twitter</a></li>
           <li><a href="https://www.tiktok.com/@jkt48.trisha" target="_blank">TikTok</a></li>
           <li><a href="https://www.idn.app/jkt48_trisha" target="_blank">IDN App</a></li>
@@ -2053,628 +2290,629 @@ header.floating {
 
   <!-- SLIDER SCRIPT -->
   <script>
-  (function(){
-    const slider = document.getElementById('slider');
-    if (!slider) return;
-    const slides = slider.querySelector('.slides');
-    const dots = Array.from(slider.querySelectorAll('.dot'));
-    const total = dots.length || 1;
-    let index = 0;
-    let autoId = null;
-    let startX = 0;
-    let isDragging = false;
-    let width = slider.clientWidth;
+    (function () {
+      const slider = document.getElementById('slider');
+      if (!slider) return;
+      const slides = slider.querySelector('.slides');
+      const dots = Array.from(slider.querySelectorAll('.dot'));
+      const total = dots.length || 1;
+      let index = 0;
+      let autoId = null;
+      let startX = 0;
+      let isDragging = false;
+      let width = slider.clientWidth;
 
-    function setPos(i, offset = 0){
-      slides.style.transform = `translateX(${ -i * width + offset }px)`;
-    }
-
-    function updateDots(){
-      dots.forEach((d, i)=>d.classList.toggle('active', i===index));
-    }
-
-    function goTo(i){
-      index = (i + total) % total;
-      slides.style.transition = 'transform 600ms cubic-bezier(.22,.9,.32,1)';
-      setPos(index);
-      updateDots();
-    }
-
-    function next(){ goTo(index + 1); }
-
-    function startAuto(){
-      stopAuto();
-      autoId = setInterval(next, 6000);
-    }
-
-    function stopAuto(){
-      if(autoId){
-        clearInterval(autoId);
-        autoId = null;
+      function setPos(i, offset = 0) {
+        slides.style.transform = `translateX(${-i * width + offset}px)`;
       }
-    }
 
-    dots.forEach((d, i)=>{
-      d.addEventListener('click', ()=>{
-        stopAuto(); goTo(i); startAuto();
+      function updateDots() {
+        dots.forEach((d, i) => d.classList.toggle('active', i === index));
+      }
+
+      function goTo(i) {
+        index = (i + total) % total;
+        slides.style.transition = 'transform 600ms cubic-bezier(.22,.9,.32,1)';
+        setPos(index);
+        updateDots();
+      }
+
+      function next() { goTo(index + 1); }
+
+      function startAuto() {
+        stopAuto();
+        autoId = setInterval(next, 6000);
+      }
+
+      function stopAuto() {
+        if (autoId) {
+          clearInterval(autoId);
+          autoId = null;
+        }
+      }
+
+      dots.forEach((d, i) => {
+        d.addEventListener('click', () => {
+          stopAuto(); goTo(i); startAuto();
+        });
       });
-    });
 
-    slider.addEventListener('mousedown', e=>{
-      isDragging = true;
-      startX = e.pageX;
-      width = slider.clientWidth;
-      slides.style.transition = 'none';
-      stopAuto();
-    });
+      slider.addEventListener('mousedown', e => {
+        isDragging = true;
+        startX = e.pageX;
+        width = slider.clientWidth;
+        slides.style.transition = 'none';
+        stopAuto();
+      });
 
-    window.addEventListener('mousemove', e=>{
-      if(!isDragging) return;
-      const dx = e.pageX - startX;
-      setPos(index, dx);
-    });
+      window.addEventListener('mousemove', e => {
+        if (!isDragging) return;
+        const dx = e.pageX - startX;
+        setPos(index, dx);
+      });
 
-    window.addEventListener('mouseup', e=>{
-      if(!isDragging) return;
-      isDragging = false;
-      const dx = e.pageX - startX;
-      const threshold = width * 0.2;
-      slides.style.transition = 'transform 400ms cubic-bezier(.25,1.25,.5,1)';
-      if(dx < -threshold) goTo(index + 1);
-      else if(dx > threshold) goTo(index - 1);
-      else setPos(index);
+      window.addEventListener('mouseup', e => {
+        if (!isDragging) return;
+        isDragging = false;
+        const dx = e.pageX - startX;
+        const threshold = width * 0.2;
+        slides.style.transition = 'transform 400ms cubic-bezier(.25,1.25,.5,1)';
+        if (dx < -threshold) goTo(index + 1);
+        else if (dx > threshold) goTo(index - 1);
+        else setPos(index);
+        startAuto();
+      });
+
+      slider.addEventListener('touchstart', e => {
+        startX = e.touches[0].clientX;
+        slides.style.transition = 'none';
+        stopAuto();
+      }, { passive: true });
+
+      slider.addEventListener('touchmove', e => {
+        const dx = e.touches[0].clientX - startX;
+        setPos(index, dx);
+      }, { passive: true });
+
+      slider.addEventListener('touchend', e => {
+        const dx = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientX - startX : 0;
+        const threshold = width * 0.2;
+        slides.style.transition = 'transform 400ms cubic-bezier(.25,1.25,.5,1)';
+        if (dx < -threshold) goTo(index + 1);
+        else if (dx > threshold) goTo(index - 1);
+        else setPos(index);
+        startAuto();
+      });
+
+      window.addEventListener('resize', () => {
+        width = slider.clientWidth;
+        slides.style.transition = 'none';
+        setPos(index);
+      });
+
+      setPos(0);
+      updateDots();
       startAuto();
-    });
-
-    slider.addEventListener('touchstart', e=>{
-      startX = e.touches[0].clientX;
-      slides.style.transition = 'none';
-      stopAuto();
-    }, {passive:true});
-
-    slider.addEventListener('touchmove', e=>{
-      const dx = e.touches[0].clientX - startX;
-      setPos(index, dx);
-    }, {passive:true});
-
-    slider.addEventListener('touchend', e=>{
-      const dx = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientX - startX : 0;
-      const threshold = width * 0.2;
-      slides.style.transition = 'transform 400ms cubic-bezier(.25,1.25,.5,1)';
-      if(dx < -threshold) goTo(index + 1);
-      else if(dx > threshold) goTo(index - 1);
-      else setPos(index);
-      startAuto();
-    });
-
-    window.addEventListener('resize', ()=>{
-      width = slider.clientWidth;
-      slides.style.transition = 'none';
-      setPos(index);
-    });
-
-    setPos(0);
-    updateDots();
-    startAuto();
-  })();
+    })();
   </script>
 
-<script>
-document.querySelectorAll('.flip-card').forEach(card => {
-  const inner = card.querySelector('.flip-card-inner');
-  let isDragging = false;
-  let startX = 0;
-  let currentRotation = 0;
-  let flipped = false;
+  <script>
+    document.querySelectorAll('.flip-card').forEach(card => {
+      const inner = card.querySelector('.flip-card-inner');
+      let isDragging = false;
+      let startX = 0;
+      let currentRotation = 0;
+      let flipped = false;
 
-  function setRotation(deg) {
-    inner.style.transform = `rotateY(${deg}deg)`;
-  }
+      function setRotation(deg) {
+        inner.style.transform = `rotateY(${deg}deg)`;
+      }
 
-  function start(e) {
-    isDragging = true;
-    startX = e.touches ? e.touches[0].clientX : e.clientX;
-    inner.style.transition = 'none';
-  }
+      function start(e) {
+        isDragging = true;
+        startX = e.touches ? e.touches[0].clientX : e.clientX;
+        inner.style.transition = 'none';
+      }
 
-  function move(e) {
-    if (!isDragging) return;
-    const x = e.touches ? e.touches[0].clientX : e.clientX;
-    const diff = x - startX;
-    let rotate = flipped ? 180 + (diff / 2) : diff / 2;
-    rotate = Math.max(0, Math.min(180, rotate));
-    setRotation(rotate);
-    currentRotation = rotate;
-  }
+      function move(e) {
+        if (!isDragging) return;
+        const x = e.touches ? e.touches[0].clientX : e.clientX;
+        const diff = x - startX;
+        let rotate = flipped ? 180 + (diff / 2) : diff / 2;
+        rotate = Math.max(0, Math.min(180, rotate));
+        setRotation(rotate);
+        currentRotation = rotate;
+      }
 
-  function end() {
-    if (!isDragging) return;
-    isDragging = false;
-    inner.style.transition = 'transform 0.6s ease';
-    if ((!flipped && currentRotation > 90) || (flipped && currentRotation < 90)) {
-      flipped = !flipped;
-    }
-    setRotation(flipped ? 180 : 0);
-  }
+      function end() {
+        if (!isDragging) return;
+        isDragging = false;
+        inner.style.transition = 'transform 0.6s ease';
+        if ((!flipped && currentRotation > 90) || (flipped && currentRotation < 90)) {
+          flipped = !flipped;
+        }
+        setRotation(flipped ? 180 : 0);
+      }
 
-  card.addEventListener('mousedown', start);
-  card.addEventListener('mousemove', move);
-  card.addEventListener('mouseup', end);
-  card.addEventListener('mouseleave', end);
-  card.addEventListener('touchstart', start);
-  card.addEventListener('touchmove', move);
-  card.addEventListener('touchend', end);
-});
-</script>
+      card.addEventListener('mousedown', start);
+      card.addEventListener('mousemove', move);
+      card.addEventListener('mouseup', end);
+      card.addEventListener('mouseleave', end);
+      card.addEventListener('touchstart', start);
+      card.addEventListener('touchmove', move);
+      card.addEventListener('touchend', end);
+    });
+  </script>
 
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const counters = document.querySelectorAll(".count");
-  const speed = 170; // ubah sesuai kecepatan yang kamu mau (semakin besar = lebih lambat)
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const counters = document.querySelectorAll(".count");
+      const speed = 170; // ubah sesuai kecepatan yang kamu mau (semakin besar = lebih lambat)
 
-  function animateCount(el) {
-    const target = +el.getAttribute("data-target");
-    let count = 0;
-    const step = Math.ceil(target / speed);
+      function animateCount(el) {
+        const target = +el.getAttribute("data-target");
+        let count = 0;
+        const step = Math.ceil(target / speed);
 
-    function update() {
-      count += step;
-      if (count < target) {
-        el.textContent = count;
-        requestAnimationFrame(update);
-      } else {
-        el.textContent = target;
+        function update() {
+          count += step;
+          if (count < target) {
+            el.textContent = count;
+            requestAnimationFrame(update);
+          } else {
+            el.textContent = target;
+          }
+        }
+        update();
+      }
+
+      // Observer: memantau seluruh section rekap
+      const rekapSection = document.querySelector(".flipcard-section"); // bisa ganti dengan .rekap-section kalau section kamu beda nama
+
+      if (rekapSection) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              // Jalankan semua animasi hanya sekali
+              counters.forEach((counter) => animateCount(counter));
+              observer.unobserve(rekapSection);
+            }
+          });
+        }, { threshold: 0.2 }); // angka 0.3 artinya mulai saat 30% section kelihatan
+
+        observer.observe(rekapSection);
+      }
+    });
+  </script>
+
+  <script>
+    const canvas = document.getElementById('wheelCanvas');
+    const ctx = canvas.getContext('2d');
+    const wheelRadius = canvas.width / 2;
+    const slices = [
+      "Gen12 Announcement",
+      "Concert Anniv 12th",
+      "Shonichi Theater",
+      "Shonichi Off air",
+      "First MNG",
+      "Shonichi Pajama",
+      "First MV",
+      "Second MNG",
+      "First OFC Event",
+      "Second OFC Event",
+      "Third MNG",
+      "Second Birthday",
+      "Center Pajama",
+      "Center Aitakatta",
+      "Shonichi Ramune",
+      "Third OFC Event",
+      "Trisha Naik Inti",
+      "Shonichi Kira kira girls"
+    ];
+    const colors = [
+      "#FF85A1", "#66C3FF", "#B084F6", "#FFD56B", "#7EE8B5",
+      "#FF85A1", "#66C3FF", "#B084F6", "#FFD56B", "#7EE8B5",
+      "#FF85A1", "#66C3FF", "#B084F6", "#FFD56B", "#7EE8B5",
+      "#FF85A1", "#66C3FF", "#B084F6"
+    ];
+
+    let rotation = 0;
+    let isDragging = false;
+    let startAngle = 0;
+    let lastAngle = 0;
+    let velocity = 0;
+    let lastTime = 0;
+    let animating = false;
+
+    function drawWheel() {
+      const sliceAngle = (2 * Math.PI) / slices.length;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < slices.length; i++) {
+        const angle = i * sliceAngle + (rotation * Math.PI / 180);
+        ctx.beginPath();
+        ctx.moveTo(wheelRadius, wheelRadius);
+        ctx.arc(wheelRadius, wheelRadius, wheelRadius, angle, angle + sliceAngle);
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.fill();
+        ctx.closePath();
+
+        // text
+        ctx.save();
+        ctx.translate(wheelRadius, wheelRadius);
+        ctx.rotate(angle + sliceAngle / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 17px Poppins, sans-serif";
+        ctx.fillText(slices[i], wheelRadius - 10, 5);
+        ctx.restore();
       }
     }
-    update();
-  }
 
-  // Observer: memantau seluruh section rekap
-  const rekapSection = document.querySelector(".flipcard-section"); // bisa ganti dengan .rekap-section kalau section kamu beda nama
-
-  if (rekapSection) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          // Jalankan semua animasi hanya sekali
-          counters.forEach((counter) => animateCount(counter));
-          observer.unobserve(rekapSection);
-        }
-      });
-    }, { threshold: 0.2 }); // angka 0.3 artinya mulai saat 30% section kelihatan
-
-    observer.observe(rekapSection);
-  }
-});
-</script>
-
-<script>
-const canvas = document.getElementById('wheelCanvas');
-const ctx = canvas.getContext('2d');
-const wheelRadius = canvas.width / 2;
-const slices = [
-  "Gen12 Announcement",
-  "Concert Anniv 12th",
-  "Shonichi Theater",
-  "Shonichi Off air",
-  "First MNG",
-  "Shonichi Pajama",
-  "First MV",
-  "Second MNG",
-  "First OFC Event",
-  "Second OFC Event",
-  "Third MNG",
-  "Second Birthday",
-  "Center Pajama",
-  "Center Aitakatta",
-  "Shonichi Ramune",
-  "Third OFC Event",
-  "Trisha Naik Inti",
-  "Shonichi Kira kira girls"
-];
-const colors = [
-  "#FF85A1", "#66C3FF", "#B084F6", "#FFD56B", "#7EE8B5",
-  "#FF85A1", "#66C3FF", "#B084F6", "#FFD56B", "#7EE8B5",
-  "#FF85A1", "#66C3FF", "#B084F6", "#FFD56B", "#7EE8B5",
-  "#FF85A1", "#66C3FF", "#B084F6"
-];
-
-let rotation = 0;
-let isDragging = false;
-let startAngle = 0;
-let lastAngle = 0;
-let velocity = 0;
-let lastTime = 0;
-let animating = false;
-
-function drawWheel() {
-  const sliceAngle = (2 * Math.PI) / slices.length;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  
-  for (let i = 0; i < slices.length; i++) {
-    const angle = i * sliceAngle + (rotation * Math.PI / 180);
-    ctx.beginPath();
-    ctx.moveTo(wheelRadius, wheelRadius);
-    ctx.arc(wheelRadius, wheelRadius, wheelRadius, angle, angle + sliceAngle);
-    ctx.fillStyle = colors[i % colors.length];
-    ctx.fill();
-    ctx.closePath();
-
-    // text
-    ctx.save();
-    ctx.translate(wheelRadius, wheelRadius);
-    ctx.rotate(angle + sliceAngle / 2);
-    ctx.textAlign = "right";
-    ctx.fillStyle = "#fff";
-    ctx.font = "bold 17px Poppins, sans-serif";
-    ctx.fillText(slices[i], wheelRadius - 10, 5);
-    ctx.restore();
-  }
-}
-
-drawWheel();
-
-/* 📏 Fungsi bantu */
-function getAngle(x, y) {
-  const rect = canvas.getBoundingClientRect();
-  const dx = x - (rect.left + rect.width / 2);
-  const dy = y - (rect.top + rect.height / 2);
-  return Math.atan2(dy, dx) * (180 / Math.PI);
-}
-
-/* 🎡 Event Listener */
-canvas.addEventListener('mousedown', startDrag);
-canvas.addEventListener('touchstart', startDrag, {passive: true});
-window.addEventListener('mousemove', rotateWheel);
-window.addEventListener('touchmove', rotateWheel, {passive: true});
-window.addEventListener('mouseup', endDrag);
-window.addEventListener('touchend', endDrag);
-
-function startDrag(e) {
-  isDragging = true;
-  velocity = 0;
-  lastTime = performance.now();
-  const x = e.touches ? e.touches[0].clientX : e.clientX;
-  const y = e.touches ? e.touches[0].clientY : e.clientY;
-  startAngle = getAngle(x, y) - rotation;
-}
-
-function rotateWheel(e) {
-  if (!isDragging) return;
-  const x = e.touches ? e.touches[0].clientX : e.clientX;
-  const y = e.touches ? e.touches[0].clientY : e.clientY;
-  const angle = getAngle(x, y);
-  const newRotation = angle - startAngle;
-  const now = performance.now();
-  const delta = now - lastTime;
-  velocity = (newRotation - rotation) / delta * 16; // kecepatan per frame
-  rotation = newRotation;
-  lastTime = now;
-  drawWheel();
-}
-
-function endDrag() {
-  isDragging = false;
-  if (Math.abs(velocity) > 0.2) {
-    animateSpin();
-  } else {
-    updateActiveEvent();
-  }
-}
-
-/* 🌀 Momentum animasi */
-function animateSpin() {
-  if (animating) return;
-  animating = true;
-  function step() {
-    if (Math.abs(velocity) < 0.05) {
-      animating = false;
-      updateActiveEvent();
-      return;
-    }
-    rotation += velocity;
-    velocity *= 0.98; // perlambatan
     drawWheel();
-    requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-}
 
-/* 🎯 Update event aktif */
-const events = [
-  {title: "Gen12 Announcement", desc: "<b>18 November 2023</b> - Trisha pertama kali diperkenalkan di Event Jak Japan Matsuri 2023! 💫", img: "tlgen12.jpg"},
-  {title: "Concert Anniv 12th", desc: "<b>17 Desember 2023</b> - Trisha tampil dalam konser ulang tahun JKT48 ke-12! 🎉", img: "tlanniv12.jpg"},
-  {title: "Shonichi Theater", desc: "<b>16 Februari 2024</b> - Trisha tampil pertama kali di teater JKT48 sekaligus merayakan Ulang Tahun ke-13 Trisha! #MalarzaWithTrisha #TrishaGrows13 🌟", img: "tlshonichiteater.jpg"},
-  {title: "Shonichi Off air", desc: "<b>4 Mei 2024</b> - Penampilan off air pertama Trisha di Event Panggung Panas Pekanbaru. 🎤", img: "tlshonichioffair.jpg"},
-  {title: "First MNG", desc: "<b>11 Mei 2024</b> - Meet and Greet pertama Trisha dengan fans di Event Spring Has Come! 💬", img: "tlfirstmng.jpg"},
-  {title: "Shonichi Pajama", desc: "<b>30 Mei 2024</b> - Debut Trisha dalam setlist Pajama Drive. 💃", img: "tlshonichipajama.jpg"},
-  {title: "First MV", desc: "<b>20 Agustus 2024</b> - Trisha tampil di MV pertamanya bersama JKT48! MV Belalang yang Membangkang 🎬", img: "tlfirstmv.jpg"},
-  {title: "Second MNG", desc: "<b>28 September 2024</b> - Meet and Greet kedua Trisha dengan suasana hangat. Road to Sousenkyo 💖", img: "tlsecondmng.jpg"},
-  {title: "First OFC Event", desc: "<b>30 September 2024</b> - Trisha hadir di event OFC pertamanya! Sudden Versus 💫", img: "tlfirstofc.jpg"},
-  {title: "Second OFC Event", desc: "<b>28 Januari 2025</b> - Trisha kembali hadir di event OFC keduanya! Seru-seruan bareng, PINS & WINS: Bowling🎳", img: "tlsecondofc.jpg"},
-  {title: "Third MNG", desc: "<b>8 Februari 2025</b> - Trisha kembali menyapa fans di MNG ketiga! #KuSangatSuka 😊", img: "tlthirdmng.jpg"},
-  {title: "Second Birthday", desc: "<b>23 Februari 2025</b> - Show ulang tahun ke-2  Trisha yang penuh kejutan! #DreamsToDest1n4tion #MagicAcademy 🎂", img: "tlsecondbd.jpg"},
-  {title: "Center Pajama", desc: "<b>3 Mei 2025</b> - Trisha tampil sebagai Global Center di Pajama Drive! 🌟", img: "tlcenterpajama.jpg"},
-  {title: "Center Aitakatta", desc: "<b>10 Mei 2025</b> - Trisha jadi Global center untuk Aitakatta! 💥", img: "tlcenteraitakatta.jpg"},
-  {title: "Shonichi Ramune", desc: "<b>17 Juli 2025</b> - Trisha tampil perdana di setlist Cara Meminum Ramune #TrishaYatraKatha😊", img: "tlshonichiramune.jpg"},
-  {title: "Third OFC Event", desc: "<b>26 Agustus 2025</b> - OFC event ketiga bareng Trisha! Sudden Versus #3 siap bikin suasana makin seru! 💫", img: "tlthirdofc.jpg"},
-  {title: "Trisha Naik Inti", desc: "<b>25 Oktober 2025</b> - Pada event Meet and Greet Sister Reunion, Trisha resmi dipromosikan sebagai member inti. Terima kasih atas dukungan semua pihak 🤍", img: "tlannouninti.jpg"},
-  {title: "Shonichi Kira kira girls", desc: "<b>21 November 2025</b> - Shonichi Kira-Kira Girls! Trisha akhirnya memulai langkah barunya di panggung penuh cahaya ini! 🌟", img: "tlshonichikkg.jpg"}
-];
+    /* 📏 Fungsi bantu */
+    function getAngle(x, y) {
+      const rect = canvas.getBoundingClientRect();
+      const dx = x - (rect.left + rect.width / 2);
+      const dy = y - (rect.top + rect.height / 2);
+      return Math.atan2(dy, dx) * (180 / Math.PI);
+    }
 
-/* 🎯 Update event aktif + Hubungkan Wheel ↔ Timeline */
-const timelineEvents = document.querySelectorAll(".timeline-event");
-const sliceAngle = 360 / slices.length;
+    /* 🎡 Event Listener */
+    canvas.addEventListener('mousedown', startDrag);
+    canvas.addEventListener('touchstart', startDrag, { passive: true });
+    window.addEventListener('mousemove', rotateWheel);
+    window.addEventListener('touchmove', rotateWheel, { passive: true });
+    window.addEventListener('mouseup', endDrag);
+    window.addEventListener('touchend', endDrag);
 
-/* 📱 Deteksi apakah user sedang scroll manual timeline */
-let userScrolling = false;
-let scrollTimeout;
-const timelineContainer = document.querySelector(".timeline-horizontal");
+    function startDrag(e) {
+      isDragging = true;
+      velocity = 0;
+      lastTime = performance.now();
+      const x = e.touches ? e.touches[0].clientX : e.clientX;
+      const y = e.touches ? e.touches[0].clientY : e.clientY;
+      startAngle = getAngle(x, y) - rotation;
+    }
 
-if (timelineContainer) {
-  timelineContainer.addEventListener("scroll", () => {
-    userScrolling = true;
-    clearTimeout(scrollTimeout);
-    scrollTimeout = setTimeout(() => {
-      userScrolling = false;
-    }, 800); // waktu bebas geser manual (ms)
-  });
-}
-
-/* 🔁 Saat WHEEL berhenti → aktifkan timeline bawah */
-function updateActiveEvent() {
-  const normalized = ((rotation % 360) + 360) % 360;
-  const index = Math.floor(((360 - normalized) % 360) / sliceAngle);
-  const event = events[index];
-
-  // update info kanan
-  document.getElementById("event-title").textContent = event.title;
-  document.getElementById("event-desc").innerHTML = event.desc;
-  document.getElementById("event-img").src = event.img;
-
-  // aktifkan event bawah
-  timelineEvents.forEach((el, i) => {
-    el.classList.toggle("active", i === index);
-  });
-
-  // ✅ Scroll otomatis hanya kalau user tidak sedang geser manual
-  if (!userScrolling && timelineContainer) {
-    const activeEl = timelineEvents[index];
-    const elLeft = activeEl.offsetLeft - timelineContainer.offsetLeft;
-    const elCenter =
-      elLeft - timelineContainer.clientWidth / 2 + activeEl.clientWidth / 2;
-    timelineContainer.scrollTo({ left: elCenter, behavior: "smooth" });
-  }
-}
-
-/* 🖱️ Saat TIMELINE diklik → putar roda ke event itu */
-timelineEvents.forEach((el, i) => {
-  el.addEventListener("click", () => {
-    spinToIndex(i);
-  });
-});
-
-/* 🎡 Fungsi muter ke posisi index tertentu (biar sinkron ke event bawah) */
-function spinToIndex(i) {
-  if (animating) return;
-  animating = true;
-
-  const targetAngle = 360 - (i * sliceAngle + sliceAngle / 2);
-  const diff = ((targetAngle - rotation + 540) % 360) - 180; // arah terdekat
-  const frames = 60;
-  let frame = 0;
-
-  function animateToTarget() {
-    if (frame >= frames) {
-      rotation = targetAngle;
+    function rotateWheel(e) {
+      if (!isDragging) return;
+      const x = e.touches ? e.touches[0].clientX : e.clientX;
+      const y = e.touches ? e.touches[0].clientY : e.clientY;
+      const angle = getAngle(x, y);
+      const newRotation = angle - startAngle;
+      const now = performance.now();
+      const delta = now - lastTime;
+      velocity = (newRotation - rotation) / delta * 16; // kecepatan per frame
+      rotation = newRotation;
+      lastTime = now;
       drawWheel();
-      animating = false;
-      updateActiveEvent();
-      return;
     }
-    rotation += diff / frames;
-    drawWheel();
-    frame++;
-    requestAnimationFrame(animateToTarget);
-  }
 
-  animateToTarget();
-}
-</script>
+    function endDrag() {
+      isDragging = false;
+      if (Math.abs(velocity) > 0.2) {
+        animateSpin();
+      } else {
+        updateActiveEvent();
+      }
+    }
 
-<script src="https://kit.fontawesome.com/a2d9a5f8c7.js" crossorigin="anonymous"></script>
-<script>
-const buttons = document.querySelectorAll('.activity-card');
-const sections = document.querySelectorAll('.content-section');
-
-buttons.forEach(btn => {
-  btn.addEventListener('click', () => {
-    // Hapus active dari semua
-    buttons.forEach(b => b.classList.remove('active'));
-    sections.forEach(s => s.classList.remove('active'));
-
-    // Tambahkan active di tombol dan section yang diklik
-    btn.classList.add('active');
-    document.getElementById(btn.dataset.target).classList.add('active');
-  });
-});
-</script>
-
-<script>
-// 🎬 Ganti konten saat tombol diklik
-document.addEventListener("DOMContentLoaded", () => {
-  const buttons = document.querySelectorAll(".activity-btn");
-  const sections = document.querySelectorAll(".content-section");
-
-  buttons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      const target = btn.getAttribute("data-target");
-
-      // hapus status aktif dari semua tombol dan section
-      buttons.forEach(b => b.classList.remove("active"));
-      sections.forEach(s => s.classList.remove("active"));
-
-      // aktifkan tombol yang diklik dan section target-nya
-      btn.classList.add("active");
-      document.getElementById(target).classList.add("active");
-    });
-  });
-});
-</script>
-
-<script>
-const cards = document.querySelectorAll('.hashtag-card');
-
-function enableMobileClick() {
-  const newCards = document.querySelectorAll('.hashtag-card');
-
-  // Hapus event lama
-  newCards.forEach(card => {
-    const clone = card.cloneNode(true);
-    card.parentNode.replaceChild(clone, card);
-  });
-
-  const updatedCards = document.querySelectorAll('.hashtag-card');
-
-  if (window.innerWidth <= 768) {
-    updatedCards.forEach(card => {
-      card.addEventListener('click', e => {
-        e.stopPropagation();
-        const isActive = card.classList.contains('active');
-
-        // Kalau yang diklik lagi → tutup
-        if (isActive) {
-          card.classList.remove('active');
-        } else {
-          // Tutup yang lain dulu
-          updatedCards.forEach(c => c.classList.remove('active'));
-          card.classList.add('active');
+    /* 🌀 Momentum animasi */
+    function animateSpin() {
+      if (animating) return;
+      animating = true;
+      function step() {
+        if (Math.abs(velocity) < 0.05) {
+          animating = false;
+          updateActiveEvent();
+          return;
         }
+        rotation += velocity;
+        velocity *= 0.98; // perlambatan
+        drawWheel();
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    /* 🎯 Update event aktif */
+    const events = [
+      { title: "Gen12 Announcement", desc: "<b>18 November 2023</b> - Trisha pertama kali diperkenalkan di Event Jak Japan Matsuri 2023! 💫", img: "images/tlgen12.jpg" },
+      { title: "Concert Anniv 12th", desc: "<b>17 Desember 2023</b> - Trisha tampil dalam konser ulang tahun JKT48 ke-12! 🎉", img: "images/tlanniv12.jpg" },
+      { title: "Shonichi Theater", desc: "<b>16 Februari 2024</b> - Trisha tampil pertama kali di teater JKT48 sekaligus merayakan Ulang Tahun ke-13 Trisha! #MalarzaWithTrisha #TrishaGrows13 🌟", img: "images/tlshonichiteater.jpg" },
+      { title: "Shonichi Off air", desc: "<b>4 Mei 2024</b> - Penampilan off air pertama Trisha di Event Panggung Panas Pekanbaru. 🎤", img: "images/tlshonichioffair.jpg" },
+      { title: "First MNG", desc: "<b>11 Mei 2024</b> - Meet and Greet pertama Trisha dengan fans di Event Spring Has Come! 💬", img: "images/tlfirstmng.jpg" },
+      { title: "Shonichi Pajama", desc: "<b>30 Mei 2024</b> - Debut Trisha dalam setlist Pajama Drive. 💃", img: "images/tlshonichipajama.jpg" },
+      { title: "First MV", desc: "<b>20 Agustus 2024</b> - Trisha tampil di MV pertamanya bersama JKT48! MV Belalang yang Membangkang 🎬", img: "images/tlfirstmv.jpg" },
+      { title: "Second MNG", desc: "<b>28 September 2024</b> - Meet and Greet kedua Trisha dengan suasana hangat. Road to Sousenkyo 💖", img: "images/tlsecondmng.jpg" },
+      { title: "First OFC Event", desc: "<b>30 September 2024</b> - Trisha hadir di event OFC pertamanya! Sudden Versus 💫", img: "images/tlfirstofc.jpg" },
+      { title: "Second OFC Event", desc: "<b>28 Januari 2025</b> - Trisha kembali hadir di event OFC keduanya! Seru-seruan bareng, PINS & WINS: Bowling🎳", img: "images/tlsecondofc.jpg" },
+      { title: "Third MNG", desc: "<b>8 Februari 2025</b> - Trisha kembali menyapa fans di MNG ketiga! #KuSangatSuka 😊", img: "images/tlthirdmng.jpg" },
+      { title: "Second Birthday", desc: "<b>23 Februari 2025</b> - Show ulang tahun ke-2  Trisha yang penuh kejutan! #DreamsToDest1n4tion #MagicAcademy 🎂", img: "images/tlsecondbd.jpg" },
+      { title: "Center Pajama", desc: "<b>3 Mei 2025</b> - Trisha tampil sebagai Global Center di Pajama Drive! 🌟", img: "images/tlcenterpajama.jpg" },
+      { title: "Center Aitakatta", desc: "<b>10 Mei 2025</b> - Trisha jadi Global center untuk Aitakatta! 💥", img: "images/tlcenteraitakatta.jpg" },
+      { title: "Shonichi Ramune", desc: "<b>17 Juli 2025</b> - Trisha tampil perdana di setlist Cara Meminum Ramune #TrishaYatraKatha😊", img: "images/tlshonichiramune.jpg" },
+      { title: "Third OFC Event", desc: "<b>26 Agustus 2025</b> - OFC event ketiga bareng Trisha! Sudden Versus #3 siap bikin suasana makin seru! 💫", img: "images/tlthirdofc.jpg" },
+      { title: "Trisha Naik Inti", desc: "<b>25 Oktober 2025</b> - Pada event Meet and Greet Sister Reunion, Trisha resmi dipromosikan sebagai member inti. Terima kasih atas dukungan semua pihak 🤍", img: "images/tlannouninti.jpg" },
+      { title: "Shonichi Kira kira girls", desc: "<b>21 November 2025</b> - Shonichi Kira-Kira Girls! Trisha akhirnya memulai langkah barunya di panggung penuh cahaya ini! 🌟", img: "images/tlshonichikkg.jpg" }
+    ];
+
+    /* 🎯 Update event aktif + Hubungkan Wheel ↔ Timeline */
+    const timelineEvents = document.querySelectorAll(".timeline-event");
+    const sliceAngle = 360 / slices.length;
+
+    /* 📱 Deteksi apakah user sedang scroll manual timeline */
+    let userScrolling = false;
+    let scrollTimeout;
+    const timelineContainer = document.querySelector(".timeline-horizontal");
+
+    if (timelineContainer) {
+      timelineContainer.addEventListener("scroll", () => {
+        userScrolling = true;
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(() => {
+          userScrolling = false;
+        }, 800); // waktu bebas geser manual (ms)
+      });
+    }
+
+    /* 🔁 Saat WHEEL berhenti → aktifkan timeline bawah */
+    function updateActiveEvent() {
+      const normalized = ((rotation % 360) + 360) % 360;
+      const index = Math.floor(((360 - normalized) % 360) / sliceAngle);
+      const event = events[index];
+
+      // update info kanan
+      document.getElementById("event-title").textContent = event.title;
+      document.getElementById("event-desc").innerHTML = event.desc;
+      document.getElementById("event-img").src = event.img;
+
+      // aktifkan event bawah
+      timelineEvents.forEach((el, i) => {
+        el.classList.toggle("active", i === index);
+      });
+
+      // ✅ Scroll otomatis hanya kalau user tidak sedang geser manual
+      if (!userScrolling && timelineContainer) {
+        const activeEl = timelineEvents[index];
+        const elLeft = activeEl.offsetLeft - timelineContainer.offsetLeft;
+        const elCenter =
+          elLeft - timelineContainer.clientWidth / 2 + activeEl.clientWidth / 2;
+        timelineContainer.scrollTo({ left: elCenter, behavior: "smooth" });
+      }
+    }
+
+    /* 🖱️ Saat TIMELINE diklik → putar roda ke event itu */
+    timelineEvents.forEach((el, i) => {
+      el.addEventListener("click", () => {
+        spinToIndex(i);
       });
     });
 
-    // Klik di luar → tutup semua
-    document.addEventListener('click', e => {
-      if (!e.target.closest('.hashtag-card')) {
-        updatedCards.forEach(c => c.classList.remove('active'));
+    /* 🎡 Fungsi muter ke posisi index tertentu (biar sinkron ke event bawah) */
+    function spinToIndex(i) {
+      if (animating) return;
+      animating = true;
+
+      const targetAngle = 360 - (i * sliceAngle + sliceAngle / 2);
+      const diff = ((targetAngle - rotation + 540) % 360) - 180; // arah terdekat
+      const frames = 60;
+      let frame = 0;
+
+      function animateToTarget() {
+        if (frame >= frames) {
+          rotation = targetAngle;
+          drawWheel();
+          animating = false;
+          updateActiveEvent();
+          return;
+        }
+        rotation += diff / frames;
+        drawWheel();
+        frame++;
+        requestAnimationFrame(animateToTarget);
+      }
+
+      animateToTarget();
+    }
+  </script>
+
+  <script src="https://kit.fontawesome.com/a2d9a5f8c7.js" crossorigin="anonymous"></script>
+  <script>
+    const buttons = document.querySelectorAll('.activity-card');
+    const sections = document.querySelectorAll('.content-section');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Hapus active dari semua
+        buttons.forEach(b => b.classList.remove('active'));
+        sections.forEach(s => s.classList.remove('active'));
+
+        // Tambahkan active di tombol dan section yang diklik
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+      });
+    });
+  </script>
+
+  <script>
+    // 🎬 Ganti konten saat tombol diklik
+    document.addEventListener("DOMContentLoaded", () => {
+      const buttons = document.querySelectorAll(".activity-btn");
+      const sections = document.querySelectorAll(".content-section");
+
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-target");
+
+          // hapus status aktif dari semua tombol dan section
+          buttons.forEach(b => b.classList.remove("active"));
+          sections.forEach(s => s.classList.remove("active"));
+
+          // aktifkan tombol yang diklik dan section target-nya
+          btn.classList.add("active");
+          document.getElementById(target).classList.add("active");
+        });
+      });
+    });
+  </script>
+
+  <script>
+    const cards = document.querySelectorAll('.hashtag-card');
+
+    function enableMobileClick() {
+      const newCards = document.querySelectorAll('.hashtag-card');
+
+      // Hapus event lama
+      newCards.forEach(card => {
+        const clone = card.cloneNode(true);
+        card.parentNode.replaceChild(clone, card);
+      });
+
+      const updatedCards = document.querySelectorAll('.hashtag-card');
+
+      if (window.innerWidth <= 768) {
+        updatedCards.forEach(card => {
+          card.addEventListener('click', e => {
+            e.stopPropagation();
+            const isActive = card.classList.contains('active');
+
+            // Kalau yang diklik lagi → tutup
+            if (isActive) {
+              card.classList.remove('active');
+            } else {
+              // Tutup yang lain dulu
+              updatedCards.forEach(c => c.classList.remove('active'));
+              card.classList.add('active');
+            }
+          });
+        });
+
+        // Klik di luar → tutup semua
+        document.addEventListener('click', e => {
+          if (!e.target.closest('.hashtag-card')) {
+            updatedCards.forEach(c => c.classList.remove('active'));
+          }
+        });
+      }
+    }
+
+    enableMobileClick();
+    window.addEventListener('resize', enableMobileClick);
+  </script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Ambil data event yang sama seperti di spinwheel
+      const events = [
+        { title: "Gen12 Announcement", desc: "<b>18 November 2023</b> - Trisha pertama kali diperkenalkan di Event Jak Japan Matsuri 2023! 💫", img: "images/tlgen12.jpg" },
+        { title: "Concert Anniv 12th", desc: "<b>17 Desember 2023</b> - Trisha tampil dalam konser ulang tahun JKT48 ke-12! 🎉", img: "images/tlanniv12.jpg" },
+        { title: "Shonichi Theater", desc: "<b>16 Februari 2024</b> - Trisha tampil pertama kali di teater JKT48 sekaligus merayakan Ulang Tahun ke-13 Trisha! 🌟", img: "images/tlshonichiteater.jpg" },
+        { title: "Shonichi Off air", desc: "<b>4 Mei 2024</b> - Penampilan off air pertama Trisha di Event Panggung Panas Pekanbaru. 🎤", img: "images/tlshonichioffair.jpg" },
+        { title: "First MNG", desc: "<b>11 Mei 2024</b> - Meet and Greet pertama Trisha dengan fans di Event Spring Has Come! 💬", img: "images/tlfirstmng.jpg" },
+        { title: "Shonichi Pajama", desc: "<b>30 Mei 2024</b> - Debut Trisha dalam setlist Pajama Drive. 💃", img: "images/tlshonichipajama.jpg" },
+        { title: "First MV", desc: "<b>20 Agustus 2024</b> - Trisha tampil di MV pertamanya bersama JKT48! 🎬", img: "images/tlfirstmv.jpg" },
+        { title: "Second MNG", desc: "<b>28 September 2024</b> - Meet and Greet kedua Trisha dengan suasana hangat. 💖", img: "images/tlsecondmng.jpg" },
+        { title: "First OFC Event", desc: "<b>30 September 2024</b> - Trisha hadir di event OFC pertamanya! 💫", img: "images/tlfirstofc.jpg" },
+        { title: "Third MNG", desc: "<b>8 Februari 2025</b> - Trisha kembali menyapa fans di MNG ketiga! 😊", img: "images/tlthirdmng.jpg" },
+        { title: "Second Birthday", desc: "<b>23 Februari 2025</b> - Show ulang tahun ke-2 Trisha yang penuh kejutan! 🎂", img: "images/tlsecondbd.jpg" },
+        { title: "Center Pajama", desc: "<b>3 Mei 2025</b> - Trisha tampil sebagai Global Center di Pajama Drive! 🌟", img: "images/tlcenterpajama.jpg" },
+        { title: "Center Aitakatta", desc: "<b>10 Mei 2025</b> - Trisha jadi Global center untuk Aitakatta! 💥", img: "images/tlcenteraitakatta.jpg" },
+        { title: "Shonichi Ramune", desc: "<b>17 Juli 2025</b> - Trisha tampil perdana di setlist Cara Meminum Ramune 😊", img: "images/tlshonichiramune.jpg" }
+      ];
+
+      // Ambil semua elemen event di garis bawah
+      const timelineEvents = document.querySelectorAll(".timeline-event");
+
+      timelineEvents.forEach((el, i) => {
+        el.addEventListener("click", () => {
+          const ev = events[i];
+          document.getElementById("event-title").textContent = ev.title;
+          document.getElementById("event-desc").innerHTML = ev.desc;
+          document.getElementById("event-img").src = ev.img;
+
+          // Tambah efek aktif visual
+          timelineEvents.forEach(e => e.classList.remove("active"));
+          el.classList.add("active");
+        });
+      });
+    });
+  </script>
+
+  <script>
+    const timeline = document.querySelector('.timeline-horizontal');
+
+    // 🖱️ Drag hanya di desktop (biar gak bentrok dengan swipe HP)
+    if (!('ontouchstart' in window)) {
+      let isDown = false;
+      let startX;
+      let scrollLeft;
+
+      timeline.addEventListener('mousedown', (e) => {
+        isDown = true;
+        timeline.style.cursor = 'grabbing';
+        startX = e.pageX - timeline.offsetLeft;
+        scrollLeft = timeline.scrollLeft;
+      });
+
+      timeline.addEventListener('mouseleave', () => {
+        isDown = false;
+        timeline.style.cursor = 'grab';
+      });
+
+      timeline.addEventListener('mouseup', () => {
+        isDown = false;
+        timeline.style.cursor = 'grab';
+      });
+
+      timeline.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - timeline.offsetLeft;
+        const walk = (x - startX) * 1;
+        timeline.scrollLeft = scrollLeft - walk;
+      });
+    }
+
+    // ⚡ Bonus: Smooth inertia scroll di semua device
+    let isScrolling;
+    timeline.addEventListener('scroll', () => {
+      timeline.classList.add('scrolling');
+      clearTimeout(isScrolling);
+      isScrolling = setTimeout(() => {
+        timeline.classList.remove('scrolling');
+      }, 100);
+    });
+
+    // Pause on hover
+    const track = document.getElementById('funfactTrack');
+
+    track.addEventListener('mouseenter', () => {
+      track.classList.add('paused');
+    });
+
+    track.addEventListener('mouseleave', () => {
+      track.classList.remove('paused');
+    });
+  </script>
+
+  <script>
+    const header = document.querySelector("header");
+
+    window.addEventListener("scroll", () => {
+      const scrollY = window.scrollY;
+
+      if (scrollY > 50) {
+        header.classList.add("floating");
+        header.classList.remove("top");
+      } else {
+        header.classList.add("top");
+        header.classList.remove("floating");
       }
     });
-  }
-}
-
-enableMobileClick();
-window.addEventListener('resize', enableMobileClick);
-</script>
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  // Ambil data event yang sama seperti di spinwheel
-  const events = [
-    {title: "Gen12 Announcement", desc: "<b>18 November 2023</b> - Trisha pertama kali diperkenalkan di Event Jak Japan Matsuri 2023! 💫", img: "tlgen12.jpg"},
-    {title: "Concert Anniv 12th", desc: "<b>17 Desember 2023</b> - Trisha tampil dalam konser ulang tahun JKT48 ke-12! 🎉", img: "tlanniv12.jpg"},
-    {title: "Shonichi Theater", desc: "<b>16 Februari 2024</b> - Trisha tampil pertama kali di teater JKT48 sekaligus merayakan Ulang Tahun ke-13 Trisha! 🌟", img: "tlshonichiteater.jpg"},
-    {title: "Shonichi Off air", desc: "<b>4 Mei 2024</b> - Penampilan off air pertama Trisha di Event Panggung Panas Pekanbaru. 🎤", img: "tlshonichioffair.jpg"},
-    {title: "First MNG", desc: "<b>11 Mei 2024</b> - Meet and Greet pertama Trisha dengan fans di Event Spring Has Come! 💬", img: "tlfirstmng.jpg"},
-    {title: "Shonichi Pajama", desc: "<b>30 Mei 2024</b> - Debut Trisha dalam setlist Pajama Drive. 💃", img: "tlshonichipajama.jpg"},
-    {title: "First MV", desc: "<b>20 Agustus 2024</b> - Trisha tampil di MV pertamanya bersama JKT48! 🎬", img: "tlfirstmv.jpg"},
-    {title: "Second MNG", desc: "<b>28 September 2024</b> - Meet and Greet kedua Trisha dengan suasana hangat. 💖", img: "tlsecondmng.jpg"},
-    {title: "First OFC Event", desc: "<b>30 September 2024</b> - Trisha hadir di event OFC pertamanya! 💫", img: "tlfirstofc.jpg"},
-    {title: "Third MNG", desc: "<b>8 Februari 2025</b> - Trisha kembali menyapa fans di MNG ketiga! 😊", img: "tlthirdmng.jpg"},
-    {title: "Second Birthday", desc: "<b>23 Februari 2025</b> - Show ulang tahun ke-2 Trisha yang penuh kejutan! 🎂", img: "tlsecondbd.jpg"},
-    {title: "Center Pajama", desc: "<b>3 Mei 2025</b> - Trisha tampil sebagai Global Center di Pajama Drive! 🌟", img: "tlcenterpajama.jpg"},
-    {title: "Center Aitakatta", desc: "<b>10 Mei 2025</b> - Trisha jadi Global center untuk Aitakatta! 💥", img: "tlcenteraitakatta.jpg"},
-    {title: "Shonichi Ramune", desc: "<b>17 Juli 2025</b> - Trisha tampil perdana di setlist Cara Meminum Ramune 😊", img: "tlshonichiramune.jpg"}
-  ];
-
-  // Ambil semua elemen event di garis bawah
-  const timelineEvents = document.querySelectorAll(".timeline-event");
-
-  timelineEvents.forEach((el, i) => {
-    el.addEventListener("click", () => {
-      const ev = events[i];
-      document.getElementById("event-title").textContent = ev.title;
-      document.getElementById("event-desc").innerHTML = ev.desc;
-      document.getElementById("event-img").src = ev.img;
-
-      // Tambah efek aktif visual
-      timelineEvents.forEach(e => e.classList.remove("active"));
-      el.classList.add("active");
-    });
-  });
-});
-</script>
-
-<script>
-const timeline = document.querySelector('.timeline-horizontal');
-
-// 🖱️ Drag hanya di desktop (biar gak bentrok dengan swipe HP)
-if (!('ontouchstart' in window)) {
-  let isDown = false;
-  let startX;
-  let scrollLeft;
-
-  timeline.addEventListener('mousedown', (e) => {
-    isDown = true;
-    timeline.style.cursor = 'grabbing';
-    startX = e.pageX - timeline.offsetLeft;
-    scrollLeft = timeline.scrollLeft;
-  });
-
-  timeline.addEventListener('mouseleave', () => {
-    isDown = false;
-    timeline.style.cursor = 'grab';
-  });
-
-  timeline.addEventListener('mouseup', () => {
-    isDown = false;
-    timeline.style.cursor = 'grab';
-  });
-
-  timeline.addEventListener('mousemove', (e) => {
-    if (!isDown) return;
-    e.preventDefault();
-    const x = e.pageX - timeline.offsetLeft;
-    const walk = (x - startX) * 1;
-    timeline.scrollLeft = scrollLeft - walk;
-  });
-}
-
-// ⚡ Bonus: Smooth inertia scroll di semua device
-let isScrolling;
-timeline.addEventListener('scroll', () => {
-  timeline.classList.add('scrolling');
-  clearTimeout(isScrolling);
-  isScrolling = setTimeout(() => {
-    timeline.classList.remove('scrolling');
-  }, 100);
-});
-
-// Pause on hover
-const track = document.getElementById('funfactTrack');
-
-track.addEventListener('mouseenter', () => {
-  track.classList.add('paused');
-});
-
-track.addEventListener('mouseleave', () => {
-  track.classList.remove('paused');
-});
-</script>
-
-<script>
-const header = document.querySelector("header");
-
-window.addEventListener("scroll", () => {
-  const scrollY = window.scrollY;
-
-  if (scrollY > 50) {
-    header.classList.add("floating");
-    header.classList.remove("top");
-  } else {
-    header.classList.add("top");
-    header.classList.remove("floating");
-  }
-});
-</script>
+  </script>
 </body>
+
 </html>
